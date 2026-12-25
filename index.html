@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Vikrant Patel — computational process engineering portfolio, CFD, numerical modelling and energy systems.">
+<title>Vikrant Patel | Computational Engineering</title>
+<style>
+:root{--ink:#172a38;--muted:#586670;--paper:#f8f7f3;--white:#fff;--line:#d8dedc;--accent:#a44224;--nav:#213b4d;--light:#eff2ed;--radius:7px;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit;text-underline-offset:5px}a:hover{color:var(--accent)}a:focus-visible,summary:focus-visible{outline:3px solid #bc653b;outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.04;letter-spacing:-.04em}h1{font-size:clamp(3rem,6.1vw,5.75rem);max-width:760px}h2{font-size:clamp(2rem,4vw,3.35rem)}h3{font-size:1.23rem;line-height:1.3}.wrap{max-width:var(--max);padding-inline:32px;margin:auto}.skip{position:absolute;left:8px;top:-150px;background:white;padding:10px;z-index:5}.skip:focus{top:8px}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:26px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:750;line-height:1.2}.brand b{font-size:1.12rem}.brand small{display:block;color:var(--muted);font-weight:500;letter-spacing:.03em;font-size:12px}.brand-mark{background:var(--ink);color:white;display:grid;place-items:center;width:37px;height:37px;border-radius:4px;font-family:Georgia,serif;font-size:18px}.nav-links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.nav-links a{font-size:14px;text-decoration:none;font-weight:600}.nav-links .github{border:1px solid var(--line);padding:8px 13px;border-radius:4px}
+.hero{padding-block:76px 66px;display:grid;grid-template-columns:1.2fr .8fr;gap:58px;align-items:center}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:750;margin-bottom:18px}.hero h1 span{display:block;color:var(--accent)}.intro{max-width:610px;margin-top:24px;font-size:1.08rem;color:var(--muted)}.value{margin-top:24px;font-weight:660;max-width:580px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 19px;font-weight:650;font-size:14px;border:1px solid var(--ink);border-radius:4px}.primary{background:var(--ink);color:white}.primary:hover{color:white;background:#345166}.secondary:hover{border-color:var(--accent)}.figure{background:var(--nav);color:#f9f8f4;border-radius:var(--radius);padding:30px;box-shadow:0 12px 35px #172a3814;min-width:0}.figure-label{font-size:12px;text-transform:uppercase;letter-spacing:.11em;color:#d9e3e3;font-weight:650}.figure-title{font:400 2.1rem/1.14 Georgia,serif;margin-top:12px;letter-spacing:-.025em}.figure-note{color:#d5dfe2;font-size:13px;margin-top:9px}.bars{margin-block:28px 22px}.bar-row{margin-bottom:20px}.bar-label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:650;margin-bottom:7px}.bar-track{height:12px;border-radius:2px;background:#ffffff1a;overflow:hidden}.bar{height:100%;border-radius:2px;background:#cfaa87}.bar.pbt{background:#dce4da}.figure-bottom{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ffffff30;padding-top:19px;gap:14px}.figure-bottom strong{display:block;font:400 1.8rem Georgia,serif}.figure-bottom span{font-size:12px;color:#cad9dd}.figure figcaption{font-size:12px;color:#cad9dd;margin-top:22px;border-top:1px solid #ffffff30;padding-top:12px}
+.methods{border-block:1px solid var(--line);background:#eeefea}.methods .wrap{display:flex;gap:10px 24px;justify-content:space-between;flex-wrap:wrap;padding-block:16px;font-weight:650;font-size:13px;color:var(--muted)}
+section.block{padding-block:70px;border-bottom:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:26px;margin-bottom:33px}.section-head p{max-width:490px;color:var(--muted);font-size:15px}.project-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.project{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:25px;display:flex;flex-direction:column;min-width:0}.project .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:19px}.state{display:inline-block;font-size:11px;text-transform:uppercase;letter-spacing:.075em;font-weight:750;padding:4px 9px;border-radius:3px;background:#e6ede7;color:#335e4d}.state.ongoing{background:#faeadc;color:#8e431d}.state.planned{background:#eceeea;color:#59645b}.meta small{font-size:12px;color:var(--muted)}.project h3{font:400 1.95rem/1.15 Georgia,serif;letter-spacing:-.03em}.project p{color:var(--muted);margin:14px 0 17px}.project .project-link{display:block;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--accent);font-weight:700;text-decoration:none}.tags{list-style:none;padding:0;display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.tags li{padding:3px 8px;background:#f0f2ed;border-radius:3px;font-size:12px;color:#45535a;font-weight:600}.data-box{background:#f3f5ef;padding:14px;margin-bottom:18px;border-left:3px solid var(--accent);font-size:13px;color:var(--muted)}.data-box strong{color:var(--ink);font-size:19px;display:block}.planned-grid{margin-top:23px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.planned-item{padding:19px;border:1px solid var(--line);border-radius:var(--radius)}.planned-item h3{margin:9px 0;font-size:1.08rem}.planned-item p{font-size:14px;color:var(--muted)}
+.study{padding:27px 0;border-top:1px solid var(--line);scroll-margin-top:95px}.study-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.study h3{font:400 1.88rem/1.2 Georgia,serif;letter-spacing:-.02em}.study>p{max-width:850px;margin-bottom:22px;color:var(--muted)}.study-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.study-grid>div{background:white;border:1px solid var(--line);padding:18px;border-radius:var(--radius)}.study-grid dt{font-size:12px;text-transform:uppercase;font-weight:750;color:var(--muted);letter-spacing:.06em;margin-bottom:8px}.study-grid dd{margin:0;font-size:15px}.limitation{display:block;margin-top:17px;font-size:14px;color:var(--muted);border-left:3px solid #bcbfb4;padding:8px 14px}.study:last-child{padding-bottom:0}
+.expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.skill{padding:21px;border-top:3px solid var(--ink);background:white;min-width:0}.skill h3{margin-bottom:9px}.skill ul{padding-left:19px;color:var(--muted);margin:0;font-size:14px}.toolbox{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}.toolbox div{border-top:1px solid var(--line);padding-top:12px}.toolbox strong{display:block;margin-bottom:8px}.toolbox p{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px}.about-grid p{margin-top:14px;color:var(--muted)}.focus-list{list-style:none;padding:0;margin:0}.focus-list li{border-bottom:1px solid var(--line);padding-block:13px}.focus-list li:first-child{padding-top:0}.focus-list strong{display:block}.focus-list span{font-size:14px;color:var(--muted)}footer{background:var(--ink);color:white;padding-block:36px}.footer-layout{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}footer p{color:#ced8db;font-size:14px}footer a{color:white;font-weight:650}
+@media(max-width:900px){.hero{grid-template-columns:1fr 1fr;gap:27px;padding-block:53px}.wrap{padding-inline:24px}.nav-links{gap:15px}.figure{padding:22px}.project-grid,.about-grid{gap:16px}.planned-grid,.expertise-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){html{scroll-padding-top:125px}.wrap{padding-inline:20px}.nav{gap:9px;padding-block:14px;align-items:start;flex-direction:column}.nav-links{gap:15px;justify-content:space-between;width:100%}.nav-links a{font-size:12px}.nav-links .github{padding:4px 8px}.hero{grid-template-columns:1fr;padding-block:40px 32px}.hero h1{font-size:3.1rem}.figure{padding:23px}.methods .wrap{justify-content:start;gap:11px 20px}.section-head{align-items:start;flex-direction:column;gap:14px}.block{padding-block:42px!important}.project-grid,.planned-grid,.expertise-grid,.study-grid,.about-grid,.toolbox{grid-template-columns:1fr}.project{padding:22px}.study{scroll-margin-top:120px}.footer-layout{align-items:start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap nav" aria-label="Primary navigation">
+<a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">VP</span><span><b>Vikrant Patel</b><small>Computational Engineering</small></span></a>
+<div class="nav-links"><a href="#projects">Projects</a><a href="#case-studies">Case studies</a><a href="#expertise">Expertise</a><a href="#about">About</a><a class="github" href="https://github.com/vikrantpatel24">GitHub ↗</a></div>
+</nav></header>
+<main id="main">
+<div class="wrap hero" id="top">
+<div>
+<p class="eyebrow">TU Berlin · Research portfolio</p>
+<h1>Engineering through <span>computation.</span></h1>
+<p class="intro">Exploring fluid flow, transport phenomena and energy conversion through computational modelling, numerical analysis and simulation.</p>
+<p class="value">My focus is connecting physical models with numerical verification and engineering interpretation.</p>
+<div class="actions"><a class="button primary" href="#projects">Explore my projects ↓</a><a class="button secondary" href="https://github.com/vikrantpatel24">GitHub profile ↗</a></div>
+</div>
+<figure class="figure" style="margin:0" aria-labelledby="figure-title" aria-describedby="figure-caption">
+<div class="figure-label">From the industrial mixing project</div>
+<div class="figure-title" id="figure-title">Power demand at 100 rpm</div>
+<div class="figure-note">Calculated from mean CFD torque magnitude</div>
+<div class="bars">
+<div class="bar-row"><div class="bar-label"><span>Rushton turbine</span><span>0.670 W</span></div><div class="bar-track" aria-hidden="true"><div class="bar" style="width:100%"></div></div></div>
+<div class="bar-row"><div class="bar-label"><span>Pitched blade turbine</span><span>0.193 W</span></div><div class="bar-track" aria-hidden="true"><div class="bar pbt" style="width:28.88%"></div></div></div>
+</div>
+<div class="figure-bottom"><div><strong>10</strong><span>historical simulation cases</span></div><div><strong>~3.0</strong><span>fitted power-scaling exponent</span></div></div>
+<figcaption id="figure-caption">Historical dataset; impeller diameters differ. Comparison is at equal rotational speed, not equal geometry or mixing performance.</figcaption>
+</figure>
+</div>
+<div class="methods"><div class="wrap"><span>Computational fluid dynamics</span><span>Process modelling</span><span>Transport phenomena</span><span>Numerical verification</span></div></div>
+<section class="block" id="projects"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Selected work</p><h2>Research projects</h2></div><p>Current work and completed analyses, with clear distinctions between available results, work in progress and future studies.</p></div>
+<div class="project-grid">
+<article class="project"><div class="meta"><span class="state ongoing">In progress · Flagship</span><small>Reactive process modelling</small></div><h3>Hydrogen Power-to-X Reactor Digital Twin</h3><p>Developing a model of fixed-bed CO₂ methanation, starting with reactor inputs, inlet conditions and residence-time calculations.</p><div class="data-box"><strong>0.252 m/s</strong>Calculated interstitial inlet gas velocity for the current model assumptions.</div><ul class="tags"><li>Python</li><li>Reaction engineering</li><li>OpenFOAM — planned</li><li>Aspen Plus — planned</li></ul><a class="project-link" href="#methanation">Read project case study →</a></article>
+<article class="project"><div class="meta"><span class="state">Historical results analysed</span><small>Rotating flow &amp; mixing</small></div><h3>Industrial Mixing CFD</h3><p>Comparison of Rushton and pitched blade turbines across five rotational speeds, with power-number evaluation and scaling analysis.</p><div class="data-box"><strong>100–1,000 rpm</strong>Ten historical simulation cases; post-processing and numerical checks.</div><ul class="tags"><li>OpenFOAM</li><li>Python</li><li>ParaView</li><li>RANS / MRF</li></ul><a class="project-link" href="#mixing">Read project case study →</a></article>
+</div>
+<h3 style="margin-top:32px">Research roadmap</h3>
+<div class="planned-grid">
+<article class="planned-item"><span class="state planned">Planned</span><h3>Steam Spray Dryer CFD</h3><p>Multiphase gas–particle transport, residence time, inlet geometry and drying extensions.</p></article>
+<article class="planned-item"><span class="state planned">Planned</span><h3>High-Temperature CO₂ Reactor</h3><p>Thermal uniformity, pressure loss and simplified plasma heat-source modelling.</p></article>
+<article class="planned-item"><span class="state planned">Planned</span><h3>Industrial CSTR Digital Twin</h3><p>Transient reactive-flow simulation, species transport and heat release.</p></article>
+<article class="planned-item"><span class="state planned">Planned</span><h3>Heat Exchanger CFD</h3><p>Thermal-fluid analysis and heat-transfer performance.</p></article>
+<article class="planned-item"><span class="state planned">Planned</span><h3>Hydrogen Combustion &amp; NOₓ</h3><p>Numerical modelling of reacting flow and pollutant formation.</p></article>
+</div></div></section>
+<section class="block" id="case-studies"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Project documentation</p><h2>Methods &amp; evidence</h2></div><p>Each study connects an engineering question with its methodology, current evidence and limitations.</p></div>
+<article class="study" id="methanation">
+<div class="study-top"><span class="state ongoing">Python Phase 1</span></div><h3>CO₂ methanation in a packed-bed reactor</h3>
+<p>Build a reproducible reactor modelling workflow and ultimately compare predictions with published experimental data. The current model establishes the inlet and geometry calculations before implementing reaction kinetics and energy balances.</p>
+<dl class="study-grid">
+<div><dt>Geometry and inputs</dt><dd>40 mm tube diameter · 0.8 m length · bed porosity 0.40 · 2 mm particle diameter.</dd></div>
+<div><dt>Current inlet calculation</dt><dd>1 bar · 172 °C · CO₂/H₂ molar feed of 3/97% · interstitial velocity 0.252 m/s.</dd></div>
+<div><dt>Next milestone</dt><dd>Implement kinetics and species and energy balances; establish baseline predictions before CFD integration.</dd></div>
+</dl>
+<span class="limitation"><b>Current scope:</b> Inlet calculations only. No validated reactor conversion, thermal field or OpenFOAM results are claimed.</span>
+</article>
+<article class="study" id="mixing">
+<div class="study-top"><span class="state">Historical data</span></div><h3>Rushton vs. pitched blade turbine</h3>
+<p>Assess how impeller type and rotational speed influence torque and power consumption, and compare the CFD-derived scaling with the theoretical turbulent-regime power law.</p>
+<dl class="study-grid">
+<div><dt>Numerical approach</dt><dd>Rotating flow modelling with MRF; post-processing of torque, power number and mesh-quality indicators.</dd></div>
+<div><dt>Power scaling</dt><dd>Fitted power exponents: Rushton 3.012; pitched blade 3.026. Both R² ≈ 0.99999 for the five-point fits.</dd></div>
+<div><dt>Evidence</dt><dd>Recovered datasets for ten conditions; recalculated power and power numbers; mesh-study evidence and selected recovered flow fields.</dd></div>
+</dl>
+<span class="limitation"><b>Reproducibility:</b> Complete original OpenFOAM cases are missing. Historical results and available post-processing do not establish full reproducibility or experimental validation.</span>
+</article>
+</div></section>
+<section class="block" id="expertise"><div class="wrap">
+<div class="section-head"><div><p class="eyebrow">Technical development</p><h2>Physics &amp; numerics</h2></div><p>Areas of practical work and continuing research development.</p></div>
+<div class="expertise-grid">
+<div class="skill"><h3>Fluid mechanics &amp; CFD</h3><ul><li>Finite-volume discretization</li><li>RANS turbulence modelling</li><li>Rotating reference frames</li></ul></div>
+<div class="skill"><h3>Numerical verification</h3><ul><li>Mesh-quality assessment</li><li>Mesh sensitivity</li><li>Physical scaling and data checks</li></ul></div>
+<div class="skill"><h3>Process &amp; energy modelling</h3><ul><li>Material and energy balances</li><li>Reactor modelling in development</li><li>Thermodynamics and heat transfer</li></ul></div>
+</div>
+<div class="toolbox"><div><strong>Current tools</strong><p>OpenFOAM · ParaView · Python · MATLAB</p></div><div><strong>Additional project tools</strong><p>TESPy · EBSILON · Aspen Plus (planned integration)</p></div></div>
+</div></section>
+<section class="block" id="about"><div class="wrap about-grid">
+<div><p class="eyebrow">About</p><h2>Vikrant Patel</h2><p>I am developing a research-oriented engineering portfolio at TU Berlin, with a focus on computational fluid dynamics, process engineering and energy systems.</p><p>My goal is to gain experience in simulation-based research and build the numerical and physical foundations for future doctoral research.</p><div class="actions"><a class="button primary" href="https://github.com/vikrantpatel24">Explore GitHub ↗</a></div></div>
+<div><ul class="focus-list"><li><strong>Research direction</strong><span>Computational process engineering and thermal-fluid systems</span></li><li><strong>Current flagship</strong><span>Hydrogen Power-to-X reactor modelling</span></li><li><strong>Future interests</strong><span>Multiphase and reacting flows, industrial equipment and sustainable energy technology</span></li></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap footer-layout"><div><strong>Vikrant Patel</strong><p>Computational Engineering · Research portfolio</p></div><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
