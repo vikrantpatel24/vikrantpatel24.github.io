@@ -6,29 +6,52 @@
 <meta name="description" content="Vikrant Patel — computational process engineering portfolio, CFD, numerical modelling and energy systems.">
 <title>Vikrant Patel | Computational Engineering</title>
 <link rel="stylesheet" href="styles.css">
+
+<style>
+.profile-hero{grid-template-columns:1.15fr .85fr;align-items:center}
+.profile-card{margin:0;width:100%;max-width:390px;justify-self:center;align-self:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 12px 30px #172a380d}
+.profile-card img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:#eef0eb}
+.profile-card figcaption{padding:20px 24px;border-top:1px solid var(--line)}
+.profile-card figcaption strong{display:block;font:400 1.65rem/1.2 Georgia,serif;letter-spacing:-.02em;color:var(--ink)}
+.profile-card figcaption p{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.55}
+.profile-card figcaption .school{font-weight:650;color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:12px}
+.degree-line{font-size:15px;line-height:1.6;color:var(--muted);margin:18px 0 0;font-weight:650;max-width:600px}
+.contact-strip{display:flex;flex-wrap:wrap;gap:12px 20px;margin-top:21px;font-size:14px}
+.contact-strip a{font-weight:650;color:var(--accent)}
+.contact-area{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start}
+.contact-area p{margin:13px 0;color:var(--muted);max-width:480px}
+.contact-list{list-style:none;padding:0;margin:0}
+.contact-list li{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.contact-list li:last-child{border-bottom:1px solid var(--line)}
+.contact-list small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:650}
+.contact-list a{color:var(--ink);font-weight:650}
+.contact-list a:hover{color:var(--accent)}
+@media(max-width:900px){.profile-hero{gap:28px}.profile-card{max-width:350px}.profile-card img{max-height:370px}}
+@media(max-width:650px){.profile-hero{grid-template-columns:1fr}.profile-card{justify-self:start;max-width:360px}.profile-card img{max-height:420px}.profile-card figcaption{padding:16px 19px}.contact-area{grid-template-columns:1fr;gap:14px}}
+</style>
+
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><nav class="wrap nav" aria-label="Primary navigation">
 <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">VP</span><span><b>Vikrant Patel</b><small>Computational Engineering</small></span></a>
-<div class="nav-links"><a href="#projects">Projects</a><a href="#expertise">Expertise</a><a href="#about">About</a><a class="github" href="https://github.com/vikrantpatel24">GitHub ↗</a></div>
+<div class="nav-links"><a href="#projects">Projects</a><a href="#expertise">Expertise</a><a href="#about">About</a><a href="#contact">Contact</a><a class="github" href="https://github.com/vikrantpatel24">GitHub ↗</a></div>
 </nav></header>
 <main id="main">
-<div class="wrap hero" id="top">
+<div class="wrap hero profile-hero" id="top">
 <div>
-<p class="eyebrow">TU Berlin · Research portfolio</p>
+<p class="eyebrow">Master’s student · TU Berlin</p>
 <h1>Engineering through <span>computation.</span></h1>
+<p class="degree-line">M.Sc. Sustainable Energy and Process Engineering<br>(Energie- und Verfahrenstechnik)</p>
 <p class="intro">Exploring fluid flow, transport phenomena and energy conversion through computational modelling, numerical analysis and simulation.</p>
 <p class="value">My focus is connecting physical models with numerical verification and engineering interpretation.</p>
-<div class="actions"><a class="button primary" href="#projects">Explore my projects ↓</a><a class="button secondary" href="https://github.com/vikrantpatel24">GitHub profile ↗</a></div>
+<div class="actions"><a class="button primary" href="#projects">Explore my projects ↓</a><a class="button secondary" href="#contact">Contact me →</a></div>
+<div class="contact-strip"><a href="mailto:vikrantpatel24@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/vikrant-patel-262864238/">LinkedIn ↗</a><a href="https://github.com/vikrantpatel24">GitHub ↗</a></div>
 </div>
-<aside class="featured-panel" aria-label="Featured research project">
-<p class="eyebrow">Current flagship</p>
-<h2>Hydrogen Power-to-X</h2>
-<p>A fixed-bed CO₂ methanation reactor model, developed from physical input parameters toward numerical simulation and experimental comparison.</p>
-<div class="phase"><div><strong>Python Phase 1</strong><span>Inlet and geometry calculations</span></div><div><strong>Next milestone</strong><span>Species and energy balances</span></div></div>
-<a class="button" href="projects/hydrogen-power-to-x/">View case study →</a>
-</aside>
+<figure class="profile-card">
+<img src="profile.jpeg" alt="Portrait of Vikrant Patel" fetchpriority="high">
+<figcaption><strong>Vikrant Patel</strong><p>M.Sc. student · Sustainable Energy and Process Engineering</p><p class="school">TU Berlin · Berlin, Germany</p></figcaption>
+</figure>
 </div>
 <div class="methods"><div class="wrap"><span>Computational fluid dynamics</span><span>Process modelling</span><span>Transport phenomena</span><span>Numerical verification</span></div></div>
 <section class="block" id="projects"><div class="wrap">
@@ -55,8 +78,12 @@
 <div class="toolbox"><div><strong>Current tools</strong><p>OpenFOAM · ParaView · Python · MATLAB</p></div><div><strong>Additional project tools</strong><p>TESPy · EBSILON · Aspen Plus (planned integration)</p></div></div>
 </div></section>
 <section class="block" id="about"><div class="wrap about-grid">
-<div><p class="eyebrow">About</p><h2>Vikrant Patel</h2><p>I am developing a research-oriented engineering portfolio at TU Berlin, with a focus on computational fluid dynamics, process engineering and energy systems.</p><p>My goal is to gain experience in simulation-based research and build the numerical and physical foundations for future doctoral research.</p><div class="actions"><a class="button primary" href="https://github.com/vikrantpatel24">Explore GitHub ↗</a></div></div>
+<div><p class="eyebrow">About</p><h2>Vikrant Patel</h2><p>I am a Master’s student in Sustainable Energy and Process Engineering (Energie- und Verfahrenstechnik) at Technische Universität Berlin. My research interests include computational fluid dynamics, process engineering and energy systems.</p><p>My goal is to gain experience in simulation-based research and build the numerical and physical foundations for future doctoral research.</p><div class="actions"><a class="button primary" href="https://github.com/vikrantpatel24">Explore GitHub ↗</a></div></div>
 <div><ul class="focus-list"><li><strong>Research direction</strong><span>Computational process engineering and thermal-fluid systems</span></li><li><strong>Current flagship</strong><span>Hydrogen Power-to-X reactor modelling</span></li><li><strong>Future interests</strong><span>Multiphase and reacting flows, industrial equipment and sustainable energy technology</span></li></ul></div>
+</div></section>
+<section class="block" id="contact"><div class="wrap contact-area">
+<div><p class="eyebrow">Contact</p><h2>Get in touch</h2><p>I welcome connections related to simulation, process engineering, energy systems and research opportunities.</p><div class="actions"><a class="button primary" href="mailto:vikrantpatel24@gmail.com">Send an email ↗</a></div></div>
+<ul class="contact-list"><li><small>Email</small><a href="mailto:vikrantpatel24@gmail.com">vikrantpatel24@gmail.com</a></li><li><small>LinkedIn</small><a href="https://www.linkedin.com/in/vikrant-patel-262864238/">Vikrant Patel ↗</a></li><li><small>GitHub</small><a href="https://github.com/vikrantpatel24">vikrantpatel24 ↗</a></li><li><small>Location</small>Berlin, Germany</li></ul>
 </div></section>
 </main>
 <footer><div class="wrap footer-layout"><div><strong>Vikrant Patel</strong><p>Computational Engineering · Research portfolio</p></div><a href="#top">Back to top ↑</a></div></footer>
