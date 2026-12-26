@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hydrogen Power-to-X Reactor Digital Twin — Vikrant Patel. Reactive Python models, porous-media OpenFOAM, thermal verification and experimental comparison.">
+  <meta name="description" content="Hydrogen Power-to-X Reactor Digital Twin — Vikrant Patel. Reactive Python models, custom OpenFOAM reactive CFD, conservative heat and species transport and numerical verification.">
   <title>Hydrogen Power-to-X Reactor Digital Twin | Vikrant Patel</title>
   <link rel="stylesheet" href="../../styles.css">
   <style>
@@ -34,12 +34,12 @@
 <main id="main">
   <div class="wrap case-intro" id="top">
     <div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div>
-    <span class="state ongoing">In progress · Phases 1–4 completed</span>
+    <span class="state ongoing">In progress · Phases 1–5 completed</span>
     <h1>Hydrogen Power-to-X Reactor Digital Twin</h1>
-    <p class="lead">A multi-fidelity computational model of catalytic CO₂ methanation in a wall-cooled packed-bed reactor, from reactive Python models to verified porous-flow and thermal CFD in OpenFOAM.</p>
+    <p class="lead">A multi-fidelity computational model of catalytic CO₂ methanation in a wall-cooled packed-bed reactor, from reduced-order Python models to verified coupled reactive thermal CFD in OpenFOAM.</p>
     <div class="ptx-kpis" aria-label="Selected verification results">
       <div class="ptx-kpi"><strong>0.0541%</strong><span>300 L/h pressure-drop error vs. Ergun</span></div>
-      <div class="ptx-kpi"><strong>6.38 × 10<sup>−8</sup> K</strong><span>Python–OpenFOAM thermal RMSE, same discretization</span></div>
+      <div class="ptx-kpi"><strong>1.45 × 10<sup>−7</sup> K</strong><span>Maximum coupled temperature RMSE vs. independent Python FV, same mesh</span></div>
       <div class="ptx-kpi"><strong>9,000 cells</strong><span>Baseline axisymmetric CFD mesh</span></div>
     </div>
     <div class="case-intro-grid">
@@ -49,16 +49,16 @@
           <li>Developed one-dimensional and axial–radial Python reactor models with reversible methanation kinetics and coupled species and energy balances.</li>
           <li>Implemented and verified Darcy–Forchheimer porous resistance in OpenFOAM against the Ergun equation.</li>
           <li>Verified non-reacting wall-cooled thermal transport, including energy conservation, mesh sensitivity and an independently assembled Python finite-volume reference solver.</li>
-          <li>Investigated discrepancies with published experimental conversion and centerline temperatures; reactive CFD is the next stage.</li>
+          <li>Implemented custom isothermal and coupled non-isothermal OpenFOAM methanation solvers; verified source terms, conservation and temperature against an independent Python finite-volume reference.</li>
         </ul>
-        <div class="actions"><a class="button primary" href="https://github.com/vikrantpatel24/hydrogen-ptx-reactor-digital-twin">Project repository ↗</a><a class="button secondary" href="#results">View results ↓</a></div>
+        <div class="actions"><a class="button primary" href="https://github.com/vikrantpatel24/hydrogen-ptx-reactor-digital-twin">Project repository ↗</a><a class="button secondary" href="#reactive-cfd">View reactive CFD ↓</a></div>
       </div>
       <dl class="case-meta">
         <div><dt>Project type</dt><dd>Independent research portfolio project</dd></div>
         <div><dt>Current tools</dt><dd>Python · OpenFOAM v2312 · ParaView</dd></div>
         <div><dt>Methods</dt><dd>Finite-volume discretization · implicit integration · porous-media CFD</dd></div>
-        <div><dt>Current milestone</dt><dd>Non-reacting thermal verification complete</dd></div>
-        <div><dt>Future integration</dt><dd>Reactive CFD · Aspen Plus · digital twin prototype</dd></div>
+        <div><dt>Current milestone</dt><dd>Coupled reactive CFD numerically verified</dd></div>
+        <div><dt>Future integration</dt><dd>Reactive mesh refinement and physical validation · Aspen Plus · digital twin prototype</dd></div>
       </dl>
     </div>
   </div>
@@ -71,7 +71,7 @@
       <h2>Research question</h2>
       <p>How can a physically consistent, reproducible reactor model predict conversion, heat removal and hotspot formation during CO₂ methanation, while distinguishing numerical error from physical modelling assumptions?</p>
       <div class="equation" aria-label="Carbon dioxide plus four hydrogen molecules reversibly form methane and two water molecules">CO₂ + 4H₂ ⇌ CH₄ + 2H₂O</div>
-      <p>This exothermic reaction requires coupled species and energy balances. The project begins with reduced-order reactive models and builds toward reactive CFD and process-level integration, verifying individual transport mechanisms before coupling them.</p>
+      <p>This exothermic reaction requires coupled species and energy balances. The project begins with reduced-order reactive models and progresses through coupled reactive CFD toward process-level integration, verifying individual transport mechanisms before coupling them.</p>
     </section>
     <section id="geometry">
       <h2>Reactor benchmark</h2>
@@ -99,8 +99,10 @@
         <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">02</span>Axisymmetric Python model</h3><p>Annular control volumes with effective radial heat transfer, adaptive implicit axial integration, grid and parameter sensitivity studies.</p></div>
         <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">03</span>Isothermal porous CFD</h3><p>5° wedge mesh, steady incompressible <code>simpleFoam</code>, homogeneous Darcy–Forchheimer momentum resistance and analytical pressure-drop verification.</p></div>
         <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">04</span>Thermal CFD</h3><p>Frozen conservative face flux, <code>scalarTransportFoam</code>, Robin wall cooling, mesh sensitivity and independent finite-volume cross-verification.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">05</span>Coupled reactive CFD</h3><p>Custom C++ OpenFOAM solvers, reversible methanation, reaction heat and wall cooling; same-mesh Python cross-verification and conservation audits.</p></div>
+        <div class="ptx-phase"><span class="state ongoing">Next</span><h3><span class="ptx-number">06</span>Physical model refinement</h3><p>Reactive mesh sensitivity, transport and kinetic assumptions, and comparison with published measurements.</p></div>
       </div>
-      <p>The reduced-order models include chemical reactions. The OpenFOAM models completed so far are non-reacting: flow and thermal transport are verified separately before implementing methanation source terms.</p>
+      <p>Flow, passive transport and isolated thermal and reaction source terms were verified separately before coupling temperature-dependent reversible kinetics with CO₂ and heat transport. H₂, CH₄ and H₂O are reconstructed from a common-diffusivity reaction extent.</p>
     </section>
     <section id="results">
       <h2>Results</h2>
@@ -135,16 +137,34 @@
         <tr><td>Python–OpenFOAM wall heat transfer error</td><td>0.00000202%</td></tr>
       </tbody></table></div>
       <div class="note"><strong>Key finding:</strong> Axial conduction accounts for 24.08% of total inlet heat input in this non-reacting benchmark. Including axial diffusion increases wall heat removal by 31.72% relative to the radial-only model. This illustrates why like-for-like physical assumptions matter when comparing numerical codes.</div>
+      <h3 id="reactive-cfd" style="scroll-margin-top:96px">4. Coupled methanation CFD — Phase 5</h3>
+      <p>At 300 L/h, a custom OpenFOAM solver couples temperature-dependent reversible CO₂ methanation to convective and diffusive thermal transport. Both species-diffusivity cases use the same verified 9,000-cell mesh, frozen flow and wall-cooling model. Only CO₂ mass fraction and temperature are solved; the remaining species are reconstructed from stoichiometry.</p>
+<figure class="evidence-figure ptx-figure"><img src="assets/temperature_fields.png" loading="lazy" decoding="async" alt="Computed temperature fields for two species diffusivities, with a hotspot near the inlet and cooling towards the outlet and wall."><figcaption>OpenFOAM reactive cell temperatures at 300 L/h. The common color scale enables direct comparison; the radial aspect is exaggerated.</figcaption></figure><figure class="evidence-figure ptx-figure"><img src="assets/temperature_conversion.png" loading="lazy" decoding="async" alt="Axial temperature and net carbon dioxide conversion profiles for the two diffusivity assumptions."><figcaption>Axial layer mean and maximum temperatures, and net CO₂ flux conversion. The peak cell is at z = 0.133–0.135 m.</figcaption></figure>
+      <div class="case-table-wrap"><table class="case-table ptx-result-table"><caption>Coupled steady reactive numerical benchmark; heat rates refer to the 5° wedge.</caption><thead><tr><th scope="col">Quantity</th><th scope="col">D = 0</th><th scope="col">D = 5 × 10<sup>−5</sup> m²/s</th></tr></thead><tbody>
+        <tr><td>Predicted CO₂ conversion</td><td>99.63515%</td><td>≈100%</td></tr>
+        <tr><td>Peak cell temperature</td><td>456.28970 K</td><td>456.33701 K</td></tr>
+        <tr><td>Hotspot location</td><td>0.133 m</td><td>0.135 m</td></tr>
+        <tr><td>Heat generation</td><td>0.2339014 W</td><td>0.2350322 W</td></tr>
+        <tr><td>Wall heat removal</td><td>0.2324103 W</td><td>0.2337872 W</td></tr>
+        <tr><td>CO₂ balance error</td><td>9.31 × 10<sup>−7</sup>%</td><td>8.44 × 10<sup>−7</sup>%</td></tr>
+        <tr><td>Energy balance error</td><td>5.01 × 10<sup>−7</sup>%</td><td>5.03 × 10<sup>−7</sup>%</td></tr>
+        <tr><td>Python–CFD temperature RMSE</td><td>9.64 × 10<sup>−8</sup> K</td><td>1.45 × 10<sup>−7</sup> K</td></tr>
+      </tbody></table></div>
+      <div class="note"><strong>Numerical verification, not experimental validation:</strong> The conservation and same-mesh Python comparisons pass. Nevertheless, predicted conversion exceeds the approximately 90% experimental conversion reported at 300 L/h. Near-complete predicted conversion is sensitive to kinetic regularization. The hottest cell is not an interpolated centerline maximum.</div>
+      <details style="margin:22px 0"><summary style="cursor:pointer;font-weight:700;color:var(--ink)">Additional reactive results — species and energy budgets</summary>
+<figure class="evidence-figure ptx-figure"><img src="assets/species_profiles.png" loading="lazy" decoding="async" alt="Volume-averaged carbon dioxide, hydrogen, methane and water mass fraction profiles."><figcaption>CO₂ is solved; H₂, CH₄ and H₂O are reconstructed using the common-diffusivity, single-reaction closure.</figcaption></figure><figure class="evidence-figure ptx-figure"><img src="assets/heat_release_fields.png" loading="lazy" decoding="async" alt="Computed volumetric reaction heat source fields showing decreasing heat release with carbon dioxide depletion."><figcaption>Net reaction heat per unit bed volume in kW/m³, using a common color scale and exaggerated radial aspect.</figcaption></figure><figure class="evidence-figure ptx-figure"><img src="assets/heat_balance.png" loading="lazy" decoding="async" alt="Integrated reaction heat generation, wall loss, inlet conduction loss and outlet sensible heat."><figcaption>Energy budget for the 5° wedge. Wall cooling removes approximately 99.4% of reaction heat; smaller inlet and outlet contributions complete the balance.</figcaption></figure>
+      </details>
+      <p><a href="https://github.com/vikrantpatel24/hydrogen-ptx-reactor-digital-twin/blob/main/documentation/phase5_reactive_methodology.md">Phase 5 methodology and limitations ↗</a></p>
     </section>
     <section id="verification">
       <h2>Verification and limitations</h2>
       <ul>
-        <li><strong>Numerical consistency:</strong> atomic and mass conservation checks in the Python reactive models; flow, temperature boundedness and energy-conservation checks in the non-reacting CFD stages.</li>
+        <li><strong>Numerical consistency:</strong> atomic and mass conservation in the Python models; flow, temperature boundedness and energy checks in passive CFD; coupled species, elemental and cumulative energy budgets in reactive CFD.</li>
         <li><strong>Conservative flux treatment:</strong> an initial temperature overshoot and undershoot was resolved by transferring the pressure-corrected OpenFOAM face flux rather than the velocity field alone.</li>
-        <li><strong>Cross-code verification:</strong> agreement of two independent numerical implementations on the same thermal discretization, not evidence of experimental predictive accuracy.</li>
-        <li><strong>Current physical limitations:</strong> simplified catalyst-bed representation, constant gas properties, simplified wall heat transfer and approximate experimental temperature measurements. Local reactive gradients and hotspots still require mesh refinement and experimental validation.</li>
+        <li><strong>Cross-code verification:</strong> agreement of separately implemented finite-volume solvers on the same non-reacting and reactive discretizations, not evidence of experimental predictive accuracy.</li>
+        <li><strong>Current physical limitations:</strong> homogeneous porous bed, frozen hydrodynamics, constant gas properties, common species diffusivity and reconstructed additional species. Reactive hotspots require mesh refinement; physical closure and experimental comparison remain future work.</li>
       </ul>
-      <div class="note"><strong>Current status:</strong> Phases 1–4 are implemented and numerically verified within their stated assumptions. Full reactive OpenFOAM, variable-property coupling, Aspen Plus integration and online or dynamic digital twin functionality are not yet implemented.</div>
+      <div class="note"><strong>Current status:</strong> Phases 1–5 are implemented and numerically verified under their stated assumptions. Variable-property reactive flow, experimental validation, Aspen Plus integration and dynamic digital twin functionality are not yet complete.</div>
     </section>
     <section id="roadmap">
       <h2>Development roadmap</h2>
@@ -153,8 +173,8 @@
         <div class="ptx-phase"><span class="state">Complete</span><h3>02 · Axial–radial Python</h3><p>Temperature fields and sensitivity analysis.</p></div>
         <div class="ptx-phase"><span class="state">Complete</span><h3>03 · Porous flow CFD</h3><p>Pressure-drop verification and mesh study.</p></div>
         <div class="ptx-phase"><span class="state">Complete</span><h3>04 · Thermal CFD</h3><p>Conservation and independent Python verification.</p></div>
-        <div class="ptx-phase"><span class="state ongoing">Next</span><h3>05 · Reactive CFD</h3><p>Species transport, methanation kinetics and reaction heat.</p></div>
-        <div class="ptx-phase"><span class="state planned">Planned</span><h3>06 · Higher fidelity and validation</h3><p>Reactive mesh refinement and experimental comparisons.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3>05 · Reactive CFD</h3><p>Custom solvers, coupled species and heat transport, conservation and independent numerical verification.</p></div>
+        <div class="ptx-phase"><span class="state ongoing">Next</span><h3>06 · Higher fidelity and validation</h3><p>Reactive mesh refinement and experimental comparisons.</p></div>
         <div class="ptx-phase"><span class="state planned">Planned</span><h3>07 · Aspen Plus integration</h3><p>Process-level thermal and material balances.</p></div>
         <div class="ptx-phase"><span class="state planned">Planned</span><h3>08 · Digital twin prototype</h3><p>Integrated predictions and operating-condition studies.</p></div>
       </div>
