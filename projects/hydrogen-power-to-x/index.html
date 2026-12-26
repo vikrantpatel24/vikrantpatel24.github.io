@@ -1,7 +1,170 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Hydrogen Power-to-X Reactor Digital Twin — Vikrant Patel, computational engineering case study."><title>Hydrogen Power-to-X Reactor Digital Twin | Vikrant Patel</title><link rel="stylesheet" href="../../styles.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap nav" aria-label="Primary navigation"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">VP</span><span><b>Vikrant Patel</b><small>Computational Engineering</small></span></a><div class="nav-links"><a href="../../#projects">Projects</a><a href="../../#expertise">Expertise</a><a href="../../#about">About</a><a class="github" href="https://github.com/vikrantpatel24">GitHub ↗</a></div></nav></header>
-<main id="main"><div class="wrap case-intro" id="top"><div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div><span class="state ongoing">In progress · Python Phase 1</span><h1>Hydrogen Power-to-X Reactor Digital Twin</h1><p class="lead">A developing computational model of CO₂ methanation in a fixed-bed reactor, linking inlet conditions and physical transport to reaction and energy modelling.</p><div class="case-intro-grid"><div class="contribution"><h2>Work and contribution</h2><ul><li>Defined geometry and operating conditions for the current model.</li><li>Implemented inlet molar flow, gas velocity and nominal residence-time calculations in Python.</li><li>Planning the kinetics, energy balances and experimental comparison.</li></ul></div><dl class="case-meta"><div><dt>Project type</dt><dd>Independent portfolio project</dd></div><div><dt>Current tools</dt><dd>Python</dd></div><div><dt>Planned extensions</dt><dd>OpenFOAM · Aspen Plus</dd></div><div><dt>Status</dt><dd>Baseline inlet model</dd></div></dl></div></div>
-<nav class="case-nav" aria-label="Case study contents"><div class="wrap"><a href="#question">Research question</a><a href="#geometry">Geometry and operating conditions</a><a href="#method">Modelling methodology</a><a href="#results">Current calculation results</a><a href="#verification">Verification and validation plan</a><a href="#roadmap">Next milestones</a></div></nav><div class="wrap case-layout"><article class="case-main"><section id="question"><h2>Research question</h2><p>How can a physically consistent, reproducible fixed-bed reactor model connect operating conditions, reaction kinetics and thermal behavior to the performance of CO₂ methanation?</p><p>The model begins with the reaction CO₂ + 4H₂ ⇌ CH₄ + 2H₂O. Since this reaction is exothermic, species and energy balances must be coupled before temperature-dependent conversion and hotspot predictions can be evaluated.</p></section><section id="geometry"><h2>Geometry and operating conditions</h2><figure class="evidence-figure"><div class="reactor-flow"><span>CO₂ + H₂<br>Inlet</span><span class="arrow" aria-hidden="true">→</span><div class="reactor-bed">Fixed catalyst bed<br>40 mm × 0.8 m</div><span class="arrow" aria-hidden="true">→</span><span>Gas outlet</span></div><figcaption>Conceptual reactor layout, not to scale. This is a schematic of the model inputs, not a CFD field.</figcaption></figure><div class="case-table-wrap"><table class="case-table"><thead><tr><th scope="col">Parameter</th><th scope="col">Current model input</th></tr></thead><tbody><tr><td>Tube internal diameter</td><td>0.040 m</td></tr><tr><td>Bed length</td><td>0.800 m</td></tr><tr><td>Bed porosity</td><td>0.40</td></tr><tr><td>Catalyst particle diameter</td><td>0.002 m</td></tr><tr><td>Inlet pressure</td><td>1 bar</td></tr><tr><td>Inlet temperature</td><td>172 °C</td></tr><tr><td>Inlet CO₂ / H₂ mole fraction</td><td>0.03 / 0.97</td></tr><tr><td>Reference volumetric feed</td><td>300 L/h at 293.15 K and 100 kPa</td></tr></tbody></table></div></section><section id="method"><h2>Modelling methodology</h2><p>The current Python calculations use the reactor cross-sectional area and ideal-gas relations to convert the specified reference flow to the actual inlet flow.</p><div class="equation">A = πD² / 4<br>ṅ = p<sub>ref</sub> V̇<sub>ref</sub> / (RT<sub>ref</sub>)<br>V̇<sub>in</sub> = ṅRT<sub>in</sub> / p<sub>in</sub></div><p>Superficial velocity uses the full reactor area; interstitial velocity accounts for void fraction, and nominal bed residence time uses the interstitial velocity.</p><div class="equation">u<sub>s</sub> = V̇<sub>in</sub> / A<br>u<sub>i</sub> = u<sub>s</sub> / ε<br>τ = L / u<sub>i</sub></div></section><section id="results"><h2>Current calculation results</h2><div class="case-table-wrap"><table class="case-table"><caption>Current Python inlet calculations; not measured or simulated conversion results.</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Calculated value</th></tr></thead><tbody><tr><td>CO₂ inlet molar flow</td><td>1.026 × 10⁻⁴ mol/s</td></tr><tr><td>H₂ inlet molar flow</td><td>3.316 × 10⁻³ mol/s</td></tr><tr><td>Total inlet molar flow</td><td>3.419 × 10⁻³ mol/s</td></tr><tr><td>Actual inlet volumetric flow</td><td>1.265 × 10⁻⁴ m³/s</td></tr><tr><td>Superficial velocity</td><td>0.1007 m/s</td></tr><tr><td>Interstitial velocity</td><td>0.2518 m/s</td></tr><tr><td>Nominal gas residence time</td><td>3.18 s</td></tr></tbody></table></div><div class="note"><strong>Interpretation:</strong> The interstitial velocity is 2.5 times the superficial velocity for a porosity of 0.40. The residence time is a nominal inlet estimate, not the residence-time distribution of a reacting bed.</div></section><section id="verification"><h2>Verification and validation plan</h2><p>Next, check dimensional consistency, elemental conservation and limiting cases before comparing computed conversion and temperature profiles with a clearly cited experimental reference. Numerical sensitivity and independent comparison will follow once the baseline model is working.</p><div class="note"><strong>Current limitation:</strong> No validated kinetics, reaction field, conversion prediction or experimental agreement is claimed at this phase. The source paper and kinetic model must be documented before publishing a validation assessment.</div></section><section id="roadmap"><h2>Next milestones</h2><ol><li>Implement a stoichiometric species balance and published kinetics.</li><li>Extend to coupled energy balances and temperature-dependent properties.</li><li>Compare the model with experimental data and quantify uncertainty.</li><li>Integrate Aspen Plus and OpenFOAM as independent model extensions only after the baseline is verified.</li></ol></section></article><aside class="sidebar"><h3>On this page</h3><ul><li><a href="#question">Research question</a></li><li><a href="#geometry">Geometry and operating conditions</a></li><li><a href="#method">Modelling methodology</a></li><li><a href="#results">Current calculation results</a></li><li><a href="#verification">Verification and validation plan</a></li><li><a href="#roadmap">Next milestones</a></li></ul></aside></div>
-<div class="wrap case-footer"><div class="actions"><a class="button primary" href="../../#projects">← All projects</a><a class="button secondary" href="../industrial-mixing-cfd/">Industrial Mixing CFD →</a></div></div></main>
-<footer><div class="wrap footer-layout"><div><strong>Vikrant Patel</strong><p>Computational Engineering · Research portfolio</p></div><a href="#top">Back to top ↑</a></div></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hydrogen Power-to-X Reactor Digital Twin — Vikrant Patel. Reactive Python models, porous-media OpenFOAM, thermal verification and experimental comparison.">
+  <title>Hydrogen Power-to-X Reactor Digital Twin | Vikrant Patel</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <style>
+    .ptx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:27px 0 0}
+    .ptx-kpi{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:17px 18px;min-width:0}
+    .ptx-kpi strong{display:block;font:400 clamp(1.55rem,2.7vw,2.3rem)/1.15 Georgia,serif;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
+    .ptx-kpi span{display:block;font-size:12px;font-weight:650;color:var(--muted);margin-top:5px}
+    .ptx-figure img{display:block;width:100%;height:auto;border-radius:3px}
+    .ptx-figure figcaption{line-height:1.55}
+    .ptx-phase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+    .ptx-phase{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;min-width:0}
+    .ptx-phase h3{margin:10px 0 6px;font-size:1.08rem;line-height:1.35}
+    .ptx-phase p{font-size:14px;line-height:1.55;margin:5px 0 0}
+    .ptx-number{color:var(--accent);font-size:12px;font-weight:750;letter-spacing:.07em;margin-right:8px}
+    .ptx-method-label{font-size:12px;font-weight:750;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin:19px 0 0}
+    .ptx-subtle{font-size:13px;color:var(--muted)}
+    .ptx-result-table td:not(:first-child),.ptx-result-table th:not(:first-child){font-variant-numeric:tabular-nums}
+    .ptx-refs{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+    @media(max-width:650px){.ptx-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptx-kpi{padding:13px}.ptx-kpi:last-child{grid-column:1/-1}.ptx-phase-grid{grid-template-columns:1fr}.ptx-figure{padding:12px}.ptx-kpi strong{font-size:1.75rem}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap nav" aria-label="Primary navigation">
+  <a class="brand" href="../../"><span class="brand-mark" aria-hidden="true">VP</span><span><b>Vikrant Patel</b><small>Computational Engineering</small></span></a>
+  <div class="nav-links"><a href="../../#projects">Projects</a><a href="../../#expertise">Expertise</a><a href="../../#about">About</a><a class="github" href="https://github.com/vikrantpatel24">GitHub ↗</a></div>
+</nav></header>
+<main id="main">
+  <div class="wrap case-intro" id="top">
+    <div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div>
+    <span class="state ongoing">In progress · Phases 1–4 completed</span>
+    <h1>Hydrogen Power-to-X Reactor Digital Twin</h1>
+    <p class="lead">A multi-fidelity computational model of catalytic CO₂ methanation in a wall-cooled packed-bed reactor, from reactive Python models to verified porous-flow and thermal CFD in OpenFOAM.</p>
+    <div class="ptx-kpis" aria-label="Selected verification results">
+      <div class="ptx-kpi"><strong>0.0541%</strong><span>300 L/h pressure-drop error vs. Ergun</span></div>
+      <div class="ptx-kpi"><strong>6.38 × 10<sup>−8</sup> K</strong><span>Python–OpenFOAM thermal RMSE, same discretization</span></div>
+      <div class="ptx-kpi"><strong>9,000 cells</strong><span>Baseline axisymmetric CFD mesh</span></div>
+    </div>
+    <div class="case-intro-grid">
+      <div class="contribution">
+        <h2>Work and contribution</h2>
+        <ul>
+          <li>Developed one-dimensional and axial–radial Python reactor models with reversible methanation kinetics and coupled species and energy balances.</li>
+          <li>Implemented and verified Darcy–Forchheimer porous resistance in OpenFOAM against the Ergun equation.</li>
+          <li>Verified non-reacting wall-cooled thermal transport, including energy conservation, mesh sensitivity and an independently assembled Python finite-volume reference solver.</li>
+          <li>Investigated discrepancies with published experimental conversion and centerline temperatures; reactive CFD is the next stage.</li>
+        </ul>
+        <div class="actions"><a class="button primary" href="https://github.com/vikrantpatel24/hydrogen-ptx-reactor-digital-twin">Project repository ↗</a><a class="button secondary" href="#results">View results ↓</a></div>
+      </div>
+      <dl class="case-meta">
+        <div><dt>Project type</dt><dd>Independent research portfolio project</dd></div>
+        <div><dt>Current tools</dt><dd>Python · OpenFOAM v2312 · ParaView</dd></div>
+        <div><dt>Methods</dt><dd>Finite-volume discretization · implicit integration · porous-media CFD</dd></div>
+        <div><dt>Current milestone</dt><dd>Non-reacting thermal verification complete</dd></div>
+        <div><dt>Future integration</dt><dd>Reactive CFD · Aspen Plus · digital twin prototype</dd></div>
+      </dl>
+    </div>
+  </div>
+  <nav class="case-nav" aria-label="Case study contents"><div class="wrap">
+    <a href="#question">Research question</a><a href="#geometry">Reactor benchmark</a><a href="#method">Modelling methodology</a><a href="#results">Results</a><a href="#verification">Verification &amp; limitations</a><a href="#roadmap">Roadmap</a>
+  </div></nav>
+  <div class="wrap case-layout">
+  <article class="case-main">
+    <section id="question">
+      <h2>Research question</h2>
+      <p>How can a physically consistent, reproducible reactor model predict conversion, heat removal and hotspot formation during CO₂ methanation, while distinguishing numerical error from physical modelling assumptions?</p>
+      <div class="equation" aria-label="Carbon dioxide plus four hydrogen molecules reversibly form methane and two water molecules">CO₂ + 4H₂ ⇌ CH₄ + 2H₂O</div>
+      <p>This exothermic reaction requires coupled species and energy balances. The project begins with reduced-order reactive models and builds toward reactive CFD and process-level integration, verifying individual transport mechanisms before coupling them.</p>
+    </section>
+    <section id="geometry">
+      <h2>Reactor benchmark</h2>
+      <figure class="evidence-figure">
+        <div class="reactor-flow"><span>CO₂ + H₂<br>Inlet</span><span class="arrow" aria-hidden="true">→</span><div class="reactor-bed">Wall-cooled catalyst bed<br>40 mm × 0.9 m</div><span class="arrow" aria-hidden="true">→</span><span>Gas outlet</span></div>
+        <figcaption>Conceptual fixed-bed reactor layout, not to scale.</figcaption>
+      </figure>
+      <div class="case-table-wrap"><table class="case-table"><thead><tr><th scope="col">Parameter</th><th scope="col">Benchmark value</th></tr></thead><tbody>
+        <tr><td>Tube internal diameter</td><td>0.040 m</td></tr>
+        <tr><td>Model bed length</td><td>0.900 m</td></tr>
+        <tr><td>Assumed bed porosity</td><td>0.40</td></tr>
+        <tr><td>Equivalent catalyst particle diameter</td><td>0.0026 m</td></tr>
+        <tr><td>Catalyst bulk density</td><td>650 kg/m³</td></tr>
+        <tr><td>Pressure</td><td>1 bar</td></tr>
+        <tr><td>Reactive benchmark inlet / coolant temperature</td><td>172 °C</td></tr>
+        <tr><td>Inlet CO₂ / H₂ mole fraction</td><td>0.03 / 0.97</td></tr>
+        <tr><td>Reference volumetric feed</td><td>150 and 300 L/h at 293.15 K and 1 bar</td></tr>
+      </tbody></table></div>
+      <p class="ptx-refs">Benchmark source: Martinez Molina, M., Kern, C. &amp; Jess, A. (2016). <em>Catalytic Hydrogenation of Carbon Dioxide to Methane in Wall-Cooled Fixed-Bed Reactors.</em> Chemical Engineering &amp; Technology, 39(12), 2404–2415. <a href="https://doi.org/10.1002/ceat.201500614">DOI: 10.1002/ceat.201500614 ↗</a>.</p>
+    </section>
+    <section id="method">
+      <h2>Modelling methodology</h2>
+      <div class="ptx-phase-grid">
+        <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">01</span>1D reactor model</h3><p>Reversible Arrhenius kinetics, coupled molar species and energy balances, wall heat transfer and Ergun pressure-drop estimates.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">02</span>Axisymmetric Python model</h3><p>Annular control volumes with effective radial heat transfer, adaptive implicit axial integration, grid and parameter sensitivity studies.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">03</span>Isothermal porous CFD</h3><p>5° wedge mesh, steady incompressible <code>simpleFoam</code>, homogeneous Darcy–Forchheimer momentum resistance and analytical pressure-drop verification.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3><span class="ptx-number">04</span>Thermal CFD</h3><p>Frozen conservative face flux, <code>scalarTransportFoam</code>, Robin wall cooling, mesh sensitivity and independent finite-volume cross-verification.</p></div>
+      </div>
+      <p>The reduced-order models include chemical reactions. The OpenFOAM models completed so far are non-reacting: flow and thermal transport are verified separately before implementing methanation source terms.</p>
+    </section>
+    <section id="results">
+      <h2>Results</h2>
+      <h3>1. Reactive Python modelling</h3>
+      <p>The axial–radial solution predicts a temperature rise near the reactor inlet and subsequent wall cooling. Changing the feed rate changes the axial position of the predicted hotspot.</p>
+      <figure class="evidence-figure ptx-figure"><img src="assets/temperature_contours_2d.png" width="3000" height="1800" loading="lazy" decoding="async" alt="Mirrored axisymmetric Python temperature contours for 300 and 150 litres per hour, showing inlet-region hotspots and cooler reactor walls."><figcaption>Phase 2 — predicted temperature fields for the two reference flow rates. The mirrored half-domain is a visualization of the reduced-order model, not particle-resolved CFD.</figcaption></figure>
+      <div class="case-table-wrap"><table class="case-table ptx-result-table"><caption>Preliminary experimental comparison using temperature points estimated from the published figures.</caption><thead><tr><th scope="col">Quantity</th><th scope="col">300 L/h</th><th scope="col">150 L/h</th></tr></thead><tbody>
+        <tr><td>Experimental CO₂ conversion</td><td>90.00%</td><td>100.00%</td></tr>
+        <tr><td>Python 1D conversion</td><td>100.00%</td><td>100.00%</td></tr>
+        <tr><td>Python 2D conversion</td><td>99.66%</td><td>100.00%</td></tr>
+        <tr><td>2D centerline temperature RMSE</td><td>6.621 K</td><td>5.698 K</td></tr>
+        <tr><td>Predicted 2D peak centerline temperature</td><td>183.384 °C</td><td>183.384 °C</td></tr>
+        <tr><td>Predicted hotspot position</td><td>0.124 m</td><td>0.062 m</td></tr>
+      </tbody></table></div>
+      <div class="note"><strong>Interpretation:</strong> At 300 L/h, the 2D model overpredicts CO₂ conversion by 9.66 percentage points and underpredicts experimental centerline temperature. The discrepancy is retained and studied rather than concealed by calibration.</div>
+      <h3>2. Porous-bed pressure-drop verification</h3>
+      <p>The OpenFOAM 5° wedge uses a baseline 20 radial × 450 axial × 1 circumferential mesh. Six meshes from 4,500 to 36,000 cells were investigated.</p>
+      <div class="case-table-wrap"><table class="case-table ptx-result-table"><thead><tr><th scope="col">Reference flow</th><th scope="col">Ergun (Pa)</th><th scope="col">CFD (Pa)</th><th scope="col">Error</th></tr></thead><tbody>
+        <tr><td>150 L/h</td><td>63.4902</td><td>63.4560</td><td>0.0539%</td></tr>
+        <tr><td>300 L/h</td><td>129.5289</td><td>129.4588</td><td>0.0541%</td></tr>
+      </tbody></table></div>
+      <p>The 9,000-cell baseline pressure drop differs from the 36,000-cell reference by 0.02718% at 300 L/h. The mesh checks pass, with maximum non-orthogonality of 0° and maximum skewness of approximately 0.331.</p>
+      <h3>3. Non-reacting thermal cross-verification</h3>
+      <p>To isolate thermal transport, the 300 L/h flow solution is reused with constant properties, a fixed 465.15 K inlet and 445.15 K coolant. An independent Python finite-volume calculation uses the actual CFD geometry and pressure-corrected volumetric fluxes.</p>
+      <figure class="evidence-figure ptx-figure"><img src="assets/thermal_reference_comparison.png" width="3600" height="1500" loading="lazy" decoding="async" alt="Full-length and near-inlet cooling profiles comparing OpenFOAM, isotropic Python and radial-only Python, with the first two curves overlapping."><figcaption>Phase 4 — the OpenFOAM and isotropic Python solutions overlap. The radial-only case quantifies the influence of neglecting axial thermal diffusion in this synthetic cooling benchmark.</figcaption></figure>
+      <div class="case-table-wrap"><table class="case-table ptx-result-table"><thead><tr><th scope="col">Verification metric</th><th scope="col">Result</th></tr></thead><tbody>
+        <tr><td>Steady energy imbalance (baseline)</td><td>0.00000250%</td></tr>
+        <tr><td>Wall heat deviation, 9,000 vs. 36,000 cells</td><td>0.64626%</td></tr>
+        <tr><td>Mean bed-temperature excess deviation</td><td>0.86722%</td></tr>
+        <tr><td>Python–OpenFOAM temperature RMSE</td><td>6.38 × 10<sup>−8</sup> K</td></tr>
+        <tr><td>Maximum absolute temperature difference</td><td>5.42 × 10<sup>−7</sup> K</td></tr>
+        <tr><td>Python–OpenFOAM wall heat transfer error</td><td>0.00000202%</td></tr>
+      </tbody></table></div>
+      <div class="note"><strong>Key finding:</strong> Axial conduction accounts for 24.08% of total inlet heat input in this non-reacting benchmark. Including axial diffusion increases wall heat removal by 31.72% relative to the radial-only model. This illustrates why like-for-like physical assumptions matter when comparing numerical codes.</div>
+    </section>
+    <section id="verification">
+      <h2>Verification and limitations</h2>
+      <ul>
+        <li><strong>Numerical consistency:</strong> atomic and mass conservation checks in the Python reactive models; flow, temperature boundedness and energy-conservation checks in the non-reacting CFD stages.</li>
+        <li><strong>Conservative flux treatment:</strong> an initial temperature overshoot and undershoot was resolved by transferring the pressure-corrected OpenFOAM face flux rather than the velocity field alone.</li>
+        <li><strong>Cross-code verification:</strong> agreement of two independent numerical implementations on the same thermal discretization, not evidence of experimental predictive accuracy.</li>
+        <li><strong>Current physical limitations:</strong> simplified catalyst-bed representation, constant gas properties, simplified wall heat transfer and approximate experimental temperature measurements. Local reactive gradients and hotspots still require mesh refinement and experimental validation.</li>
+      </ul>
+      <div class="note"><strong>Current status:</strong> Phases 1–4 are implemented and numerically verified within their stated assumptions. Full reactive OpenFOAM, variable-property coupling, Aspen Plus integration and online or dynamic digital twin functionality are not yet implemented.</div>
+    </section>
+    <section id="roadmap">
+      <h2>Development roadmap</h2>
+      <div class="ptx-phase-grid">
+        <div class="ptx-phase"><span class="state">Complete</span><h3>01 · 1D reactive Python</h3><p>Balances and kinetics; initial benchmark comparison.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3>02 · Axial–radial Python</h3><p>Temperature fields and sensitivity analysis.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3>03 · Porous flow CFD</h3><p>Pressure-drop verification and mesh study.</p></div>
+        <div class="ptx-phase"><span class="state">Complete</span><h3>04 · Thermal CFD</h3><p>Conservation and independent Python verification.</p></div>
+        <div class="ptx-phase"><span class="state ongoing">Next</span><h3>05 · Reactive CFD</h3><p>Species transport, methanation kinetics and reaction heat.</p></div>
+        <div class="ptx-phase"><span class="state planned">Planned</span><h3>06 · Higher fidelity and validation</h3><p>Reactive mesh refinement and experimental comparisons.</p></div>
+        <div class="ptx-phase"><span class="state planned">Planned</span><h3>07 · Aspen Plus integration</h3><p>Process-level thermal and material balances.</p></div>
+        <div class="ptx-phase"><span class="state planned">Planned</span><h3>08 · Digital twin prototype</h3><p>Integrated predictions and operating-condition studies.</p></div>
+      </div>
+    </section>
+  </article>
+  <aside class="sidebar"><h3>On this page</h3><ul><li><a href="#question">Research question</a></li><li><a href="#geometry">Reactor benchmark</a></li><li><a href="#method">Modelling methodology</a></li><li><a href="#results">Results</a></li><li><a href="#verification">Verification &amp; limitations</a></li><li><a href="#roadmap">Development roadmap</a></li></ul></aside>
+  </div>
+  <div class="wrap case-footer"><div class="actions"><a class="button primary" href="../../#projects">← All projects</a><a class="button secondary" href="../industrial-mixing-cfd/">Industrial Mixing CFD →</a></div></div>
+</main>
+<footer><div class="wrap footer-layout"><div><strong>Vikrant Patel</strong><p>Computational Engineering · Research portfolio</p></div><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
+
