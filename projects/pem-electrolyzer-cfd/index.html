@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PEM water electrolyzer modelling, structured hexahedral CFD, numerical verification and flow-field optimization by Vikrant Patel.">
+<title>PEM Water Electrolyzer CFD | Vikrant Patel</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.pem-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
+.pem-kpi{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.pem-kpi strong{display:block;font:400 2rem/1.2 Georgia,serif;color:var(--ink)}
+.pem-kpi span{display:block;color:var(--muted);font-size:13px;margin-top:8px}
+.evidence-figure img{display:block;width:100%;height:auto}
+@media(max-width:650px){.pem-kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+<nav class="wrap nav" aria-label="Primary navigation">
+<a class="brand" href="../../">
+<span class="brand-mark" aria-hidden="true">VP</span>
+<span><b>Vikrant Patel</b><small>Computational Engineering</small></span>
+</a>
+<div class="nav-links">
+<a href="../../#projects">Projects</a>
+<a href="../../#expertise">Expertise</a>
+<a href="../../#about">About</a>
+<a class="github" href="https://github.com/vikrantpatel24">GitHub</a>
+</div>
+</nav>
+</header>
+
+<main id="main">
+
+<div class="wrap case-intro" id="top">
+<div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div>
+
+<span class="state">Completed single-phase study</span>
+
+<h1>PEM Water Electrolyzer CFD and Flow-Field Optimization</h1>
+
+<p class="lead">
+A computational investigation of serpentine water channels in a PEM electrolyzer, combining structured hexahedral CFD with electrochemical and energy analysis based on published experimental measurements.
+</p>
+
+<div class="pem-kpis">
+<div class="pem-kpi"><strong>62.7%</strong><span>Pressure drop reduction between the extreme land-width configurations</span></div>
+<div class="pem-kpi"><strong>0.66%</strong><span>Fine-mesh square-duct pressure-drop error against the analytical solution</span></div>
+<div class="pem-kpi"><strong>559,440</strong><span>Hexahedral cells in the reference L4 mesh</span></div>
+</div>
+
+<div class="case-intro-grid">
+<div class="contribution">
+<h2>Work and contribution</h2>
+<ul>
+<li>Developed thermodynamic, polarization and energy models in Python.</li>
+<li>Generated structured three-dimensional hexahedral meshes using the SALOME Python interface.</li>
+<li>Performed mesh refinement and analytical verification of incompressible laminar flow.</li>
+<li>Compared four flow-field designs in OpenFOAM and automated the contour exports in ParaView.</li>
+<li>Combined hydraulic predictions with published electrochemical measurements in a literature-informed design comparison.</li>
+</ul>
+<div class="actions">
+<a class="button primary" href="https://github.com/vikrantpatel24/pem-electrolyzer-cfd">Project repository</a>
+<a class="button secondary" href="#results">View CFD results</a>
+</div>
+</div>
+
+<dl class="case-meta">
+<div><dt>Project type</dt><dd>Independent research portfolio project</dd></div>
+<div><dt>Software</dt><dd>OpenFOAM v2312, Python, SALOME, ParaView</dd></div>
+<div><dt>Operating conditions</dt><dd>80 &deg;C, 1 bar absolute, 5 mL/min</dd></div>
+<div><dt>Flow model</dt><dd>Steady, incompressible, laminar water flow</dd></div>
+<div><dt>Scope</dt><dd>Single-phase CFD and separate electrochemical assessment</dd></div>
+</dl>
+</div>
+</div>
+
+<nav class="case-nav" aria-label="Case study contents">
+<div class="wrap">
+<a href="#geometry">Geometry</a>
+<a href="#verification">Numerical verification</a>
+<a href="#results">CFD results</a>
+<a href="#electrochemical">Electrochemical assessment</a>
+<a href="#limitations">Limitations</a>
+</div>
+</nav>
+
+<div class="wrap case-layout">
+<article class="case-main">
+
+<section id="geometry">
+<h2>Flow-field geometry</h2>
+<p>Four serpentine channels were generated using a constant channel width and depth of 1 mm. The land width and number of passes follow the experimental geometries reported by Ernst et al. (2026).</p>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead><tr><th>Land width</th><th>Channel length</th><th>Hexahedral cells</th></tr></thead>
+<tbody>
+<tr><td>0.7 mm</td><td>323 mm</td><td>559,440</td></tr>
+<tr><td>1.4 mm</td><td>237 mm</td><td>410,544</td></tr>
+<tr><td>3.3 mm</td><td>151 mm</td><td>261,216</td></tr>
+<tr><td>6.2 mm</td><td>108 mm</td><td>187,344</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The meshes were constructed programmatically in SALOME and imported into OpenFOAM through the UNV format. All final structured meshes passed the extended mesh-quality checks.</p>
+</section>
+
+<section id="verification">
+<h2>Numerical verification</h2>
+
+<h3>Mesh refinement</h3>
+<div class="case-table-wrap">
+<table class="case-table">
+<thead><tr><th>Level</th><th>Cells</th><th>Pressure drop (Pa)</th></tr></thead>
+<tbody>
+<tr><td>L1</td><td>20,720</td><td>305.19</td></tr>
+<tr><td>L2</td><td>70,164</td><td>341.78</td></tr>
+<tr><td>L3</td><td>165,760</td><td>360.79</td></tr>
+<tr><td>L4</td><td>559,440</td><td>371.64</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The L3-to-L4 pressure-drop difference is 2.92% relative to L4. L4 was retained for the geometry comparison; full grid independence has not been established.</p>
+
+<h3>Analytical square-duct benchmark</h3>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead><tr><th>Solution</th><th>Pressure drop (Pa)</th><th>Error</th></tr></thead>
+<tbody>
+<tr><td>Analytical</td><td>41.940</td><td>&mdash;</td></tr>
+<tr><td>Coarse CFD</td><td>40.862</td><td>2.57%</td></tr>
+<tr><td>Fine CFD</td><td>41.664</td><td>0.66%</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure class="evidence-figure">
+<img src="assets/velocity_profile_comparison_L4.png" alt="CFD and analytical square-duct velocity profiles" loading="lazy">
+<figcaption>Velocity profile extracted from the reference serpentine channel and compared with fully developed square-duct flow.</figcaption>
+</figure>
+</section>
+
+<section id="results">
+<h2>CFD results</h2>
+
+<figure class="evidence-figure">
+<img src="assets/velocity_contour_comparison.png" alt="Velocity magnitude in four serpentine channels" loading="lazy">
+<figcaption>Midplane velocity distributions at the same inlet flow rate and color scale.</figcaption>
+</figure>
+
+<figure class="evidence-figure">
+<img src="assets/pressure_contour_comparison.png" alt="Gauge pressure comparison for four flow fields" loading="lazy">
+<figcaption>Gauge pressure distributions from inlet to outlet.</figcaption>
+</figure>
+
+<figure class="evidence-figure">
+<img src="assets/ptl_shear_contour_comparison.png" alt="PTL wall shear stress comparison" loading="lazy">
+<figcaption>PTL interface shear stress, including local variations near the bends.</figcaption>
+</figure>
+
+<div class="case-table-wrap">
+<table class="case-table">
+<thead>
+<tr><th>Land width</th><th>Pressure drop (Pa)</th><th>Mean PTL shear (Pa)</th></tr>
+</thead>
+<tbody>
+<tr><td>0.7 mm</td><td>371.64</td><td>0.26242</td></tr>
+<tr><td>1.4 mm</td><td>283.81</td><td>0.27041</td></tr>
+<tr><td>3.3 mm</td><td>195.46</td><td>0.28309</td></tr>
+<tr><td>6.2 mm</td><td>138.64</td><td>0.27805</td></tr>
+</tbody>
+</table>
+</div>
+
+<figure class="evidence-figure">
+<img src="assets/flowfield_comparison.png" alt="Hydraulic comparison including pressure drop and pumping power" loading="lazy">
+<figcaption>Hydraulic performance and pressure drop normalized by channel length.</figcaption>
+</figure>
+
+<p>The shorter 6.2 mm geometry has the lowest total hydraulic resistance. The highest mean PTL shear stress is observed for the 3.3 mm design.</p>
+</section>
+
+<section id="electrochemical">
+<h2>Electrochemical assessment</h2>
+
+<figure class="evidence-figure">
+<img src="assets/polarization_curve.png" alt="Electrochemical polarization model compared with experimental data" loading="lazy">
+<figcaption>Python polarization model calibrated against published measurements, with higher-current-density data held out.</figcaption>
+</figure>
+
+<p>The calculated pressure drops are compared with experimental cell voltages for three different PTL materials at 6 A/cm&sup2;. The resulting trade-off depends on the selected porous transport layer.</p>
+
+<figure class="evidence-figure">
+<img src="assets/design_optimization.png" alt="Pressure drop versus cell voltage and hydrogen-specific energy consumption" loading="lazy">
+<figcaption>Nominal Pareto assessment using CFD pressure drop and reported experimental cell voltage. Error bars reproduce the reported experimental standard deviations.</figcaption>
+</figure>
+
+<p>For the F1 PTL, the widest lands reduce hydraulic resistance with little observed change in voltage. The low-permeability S material exhibits a substantial voltage penalty at 6.2 mm. The choice of geometry consequently depends on transport-layer properties rather than hydraulic resistance alone.</p>
+</section>
+
+<section id="limitations">
+<h2>Limitations</h2>
+<p>The CFD domain resolves liquid water only. Oxygen generation, gas-liquid flow, PTL porosity and membrane hydration are not modelled. The pressure-drop calculations have been numerically verified through duct-flow benchmarks but have not been independently validated against experimental serpentine pressure-drop measurements.</p>
+<p>The electrochemical comparison is based on literature data rather than a coupled CFD-electrochemistry simulation.</p>
+
+<h3>Experimental reference</h3>
+<p>Ernst et al. (2026). Correlating Flow Field Geometry and Porous Transport Layer Properties for Efficient PEM Water Electrolysis. Journal of The Electrochemical Society, 173, 114501.</p>
+<p><a href="https://doi.org/10.1149/1945-7111/ae7193">https://doi.org/10.1149/1945-7111/ae7193</a></p>
+</section>
+
+</article>
+
+<aside class="sidebar">
+<h3>On this page</h3>
+<ul>
+<li><a href="#geometry">Flow-field geometry</a></li>
+<li><a href="#verification">Numerical verification</a></li>
+<li><a href="#results">CFD results</a></li>
+<li><a href="#electrochemical">Electrochemical assessment</a></li>
+<li><a href="#limitations">Limitations</a></li>
+</ul>
+</aside>
+</div>
+
+<div class="wrap case-footer">
+<div class="actions">
+<a class="button primary" href="../../#projects">All projects</a>
+<a class="button secondary" href="https://github.com/vikrantpatel24/pem-electrolyzer-cfd">Project repository</a>
+</div>
+</div>
+
+</main>
+<footer>
+<div class="wrap footer-layout">
+<div><strong>Vikrant Patel</strong><p>Computational Engineering &middot; Research portfolio</p></div>
+<a href="#top">Back to top</a>
+</div>
+</footer>
+</body>
+</html>
