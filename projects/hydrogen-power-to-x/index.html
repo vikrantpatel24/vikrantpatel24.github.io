@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hydrogen Power-to-X Reactor Digital Twin - Vikrant Patel. Reactive Python models, custom OpenFOAM reactive CFD, conservative heat and species transport and numerical verification.">
-  <title>Hydrogen Power-to-X Reactor Digital Twin | Vikrant Patel</title>
+  <meta name="description" content="CO₂ Methanation Reactor Model - Vikrant Patel. Reactive Python models, custom OpenFOAM reactive CFD, conservative heat and species transport and numerical verification.">
+  <title>CO₂ Methanation Reactor Model | Vikrant Patel</title>
   <link rel="stylesheet" href="../../styles.css">
   <style>
     .ptx-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:27px 0 0}
@@ -34,13 +34,13 @@
 <main id="main">
   <div class="wrap case-intro" id="top">
     <div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div>
-    <span class="state ongoing">In progress · Phases 1-6 completed</span>
-    <h1>Hydrogen Power-to-X Reactor Digital Twin</h1>
-    <p class="lead">I model catalytic CO₂ methanation in a wall-cooled fixed-bed reactor using Python and OpenFOAM. The numerical solutions agree on the same mesh and flux; conversion at 300 L/h remains higher than the published experimental value.</p>
-    <div class="ptx-kpis" aria-label="Selected verification results">
-      <div class="ptx-kpi"><strong>0.0541%</strong><span>300 L/h pressure-drop error vs. Ergun</span></div>
-      <div class="ptx-kpi"><strong>&lt; 5 × 10<sup>−8</sup> K</strong><span>Peak temperature difference at 150 L/h, Python vs. OpenFOAM with independent porous-flow flux</span></div>
-      <div class="ptx-kpi"><strong>9,000 cells</strong><span>Baseline axisymmetric CFD mesh</span></div>
+    <span class="state ongoing">Validation in progress</span>
+    <h1>CO₂ Methanation Reactor Model</h1>
+    <p class="lead">How do feed rate and heat transport affect conversion and hotspot location in a wall-cooled fixed bed? At 300 L/h, OpenFOAM predicts 99.64% CO₂ conversion against about 90% measured. The numerical equations are solved consistently, but the reaction and transport model still needs physical validation.</p>
+    <div class="ptx-kpis" aria-label="Key results">
+      <div class="ptx-kpi"><strong>99.64%</strong><span>Predicted conversion at 300 L/h</span></div>
+      <div class="ptx-kpi"><strong>90%</strong><span>Reported experimental conversion at 300 L/h</span></div>
+      <div class="ptx-kpi"><strong>6.82 K</strong><span>CFD temperature RMSE against estimated experimental centerline data at 300 L/h</span></div>
     </div>
     <div class="case-intro-grid">
       <div class="contribution">
@@ -59,7 +59,7 @@
         <div><dt>Current tools</dt><dd>Python · OpenFOAM v2312 · ParaView</dd></div>
         <div><dt>Methods</dt><dd>Finite-volume discretization · implicit integration · porous-media CFD</dd></div>
         <div><dt>Current milestone</dt><dd>Phase 6 numerical refinement and experimental discrepancy assessment complete</dd></div>
-        <div><dt>Next stage</dt><dd>Aspen Plus process simulation and energy integration · digital twin prototype</dd></div>
+        <div><dt>Next stage</dt><dd>Assess catalyst effectiveness and the kinetic model before process integration</dd></div>
       </dl>
     </div>
   </div>
@@ -170,7 +170,7 @@
         <tr><td>Refined Python conversion (enthalpy / heat transfer)</td><td>99.67%</td><td>≈100%</td></tr>
         <tr><td>Refined Python temperature RMSE</td><td>6.19 K</td><td>5.07 K</td></tr>
       </tbody></table></div>
-      <p>The refined Python model reduces the temperature RMSE from 6.82 to 6.19 K at 300 L/h, while conversion remains 9.67 percentage points above the reported measurement.</p>
+      <p>The refined Python model reduces the temperature RMSE from 6.82 to 6.19 K at 300 L/h, while conversion remains 9.67 percentage points above the reported measurement. The persistent gap warrants checking the kinetic rate basis, validity range and catalyst transport resistance rather than fitting an arbitrary correction factor.</p>
     </section>
     <section id="verification">
       <h2>Verification and limitations</h2>
@@ -180,25 +180,22 @@
         <li><strong>Cross-code verification:</strong> agreement of separately implemented finite-volume solvers on the same non-reacting and reactive discretizations, not evidence of experimental predictive accuracy.</li>
         <li><strong>Current physical limitations:</strong> homogeneous porous bed, frozen hydrodynamics, common/no species diffusivity, reconstructed species and approximate literature data. Variable-property closure diagnostics reduce some temperature error but do not resolve the conversion overprediction. Fully coupled variable-density reactive flow remains future work.</li>
       </ul>
-      <p>Phases 1-6 are complete. Experimental validation remains incomplete. Aspen Plus integration and dynamic digital twin functionality are planned.</p>
+      <p>Phases 1–6 describe the numerical development of a reactor model. Experimental validation remains incomplete. The project is not connected to live plant data and is not an operational digital twin.</p>
     </section>
     <section id="roadmap">
-      <h2>Development roadmap</h2>
-      <div class="ptx-phase-grid">
-        <div class="ptx-phase"><span class="state">Complete</span><h3>01 · 1D reactive Python</h3><p>Balances and kinetics; initial benchmark comparison.</p></div>
-        <div class="ptx-phase"><span class="state">Complete</span><h3>02 · Axial-radial Python</h3><p>Temperature fields and sensitivity analysis.</p></div>
-        <div class="ptx-phase"><span class="state">Complete</span><h3>03 · Porous flow CFD</h3><p>Pressure-drop verification and mesh study.</p></div>
-        <div class="ptx-phase"><span class="state">Complete</span><h3>04 · Thermal CFD</h3><p>Conservation and independent Python verification.</p></div>
-        <div class="ptx-phase"><span class="state">Complete</span><h3>05 · Reactive CFD</h3><p>Custom solvers, coupled species and heat transport, conservation and independent numerical verification.</p></div>
-        <div class="ptx-phase"><span class="state">Complete</span><h3>06 · Reactive refinement and assessment</h3><p>Operating-flow verification, mesh and pseudo-time sensitivity, experimental discrepancy and physical-closure studies.</p></div>
-        <div class="ptx-phase"><span class="state ongoing">Next</span><h3>07 · Aspen Plus integration</h3><p>Process-level thermal and material balances.</p></div>
-        <div class="ptx-phase"><span class="state planned">Planned</span><h3>08 · Digital twin prototype</h3><p>Integrated predictions and operating-condition studies.</p></div>
-      </div>
+      <h2>Next work: physical validation</h2>
+      <ol>
+        <li>Recheck the original kinetic expression, rate units, catalyst mass basis and fitted operating range, especially near 172 °C.</li>
+        <li>Assess external film resistance and internal pellet diffusion using documented catalyst properties. Evaluate effectiveness only after establishing suitable transport and kinetic inputs.</li>
+        <li>Compare conversion and centerline temperatures at both 150 and 300 L/h without tuning to only one operating point.</li>
+        <li>Revisit process integration after resolving the experimental discrepancy. Aspen Plus and dynamic model integration remain longer-term work.</li>
+      </ol>
+      <p>These are planned tests; no effectiveness factor or revised conversion result is claimed yet.</p>
     </section>
   </article>
   <aside class="sidebar"><h3>On this page</h3><ul><li><a href="#question">Research question</a></li><li><a href="#geometry">Reactor benchmark</a></li><li><a href="#method">Modelling methodology</a></li><li><a href="#results">Results</a></li><li><a href="#verification">Verification &amp; limitations</a></li><li><a href="#roadmap">Development roadmap</a></li></ul></aside>
   </div>
-  <div class="wrap case-footer"><div class="actions"><a class="button primary" href="../../#projects">← All projects</a><a class="button secondary" href="../projects/industrial-mixing-cfd/">Industrial Mixing CFD →</a></div></div>
+  <div class="wrap case-footer"><div class="actions"><a class="button primary" href="../../#projects">← All projects</a><a class="button secondary" href="../industrial-mixing-cfd/">Industrial Mixing CFD →</a></div></div>
 </main>
 <footer><div class="wrap footer-layout"><div><strong>Vikrant Patel</strong><p>Computational Engineering · Research portfolio</p></div><a href="#top">Back to top ↑</a></div></footer>
 </body>

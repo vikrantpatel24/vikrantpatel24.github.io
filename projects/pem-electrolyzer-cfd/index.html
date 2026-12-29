@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="PEM water electrolyzer modelling, structured hexahedral CFD, numerical verification and flow-field optimization by Vikrant Patel.">
+<meta name="description" content="PEM water electrolyzer modelling, structured hexahedral CFD, numerical verification and flow-field comparison by Vikrant Patel.">
 <title>PEM Water Electrolyzer CFD | Vikrant Patel</title>
 <link rel="stylesheet" href="../../styles.css">
 <style>
@@ -41,16 +41,14 @@
 
 <span class="state">Completed single-phase study</span>
 
-<h1>PEM Water Electrolyzer CFD and Flow-Field Optimization</h1>
+<h1>PEM Water Electrolyzer CFD: Flow-Field Comparison</h1>
 
-<p class="lead">
-A computational investigation of serpentine water channels in a PEM electrolyzer, combining structured hexahedral CFD with electrochemical and energy analysis based on published experimental measurements.
-</p>
+<p class="lead">How much does serpentine geometry influence water-side hydraulic resistance? At 5 mL/min the widest-land, shortest channel reduces pressure drop from 372 to 139 Pa. However, the saved hydraulic power is only about 19 µW, so geometry cannot be selected on pumping energy alone; oxygen transport and measured cell voltage matter more for the operating cell.</p>
 
 <div class="pem-kpis">
-<div class="pem-kpi"><strong>62.7%</strong><span>Pressure drop reduction between the extreme land-width configurations</span></div>
-<div class="pem-kpi"><strong>0.66%</strong><span>Fine-mesh square-duct pressure-drop error against the analytical solution</span></div>
-<div class="pem-kpi"><strong>559,440</strong><span>Hexahedral cells in the reference L4 mesh</span></div>
+<div class="pem-kpi"><strong>31 µW</strong><span>Reference channel hydraulic power at 5 mL/min</span></div>
+<div class="pem-kpi"><strong>12 µW</strong><span>Hydraulic power for the shortest channel</span></div>
+<div class="pem-kpi"><strong>~58 W</strong><span>Reference electrical cell input at 6 A/cm², 5 cm² and 1.924 V</span></div>
 </div>
 
 <div class="case-intro-grid">
@@ -186,6 +184,10 @@ A computational investigation of serpentine water channels in a PEM electrolyzer
 </figure>
 
 <p>The shorter 6.2 mm geometry has the lowest total hydraulic resistance. The highest mean PTL shear stress is observed for the 3.3 mm design.</p>
+<h3>Engineering significance</h3>
+<p>Hydraulic power was calculated as Δp × Q with Q = 5 mL/min = 8.33 × 10<sup>−8</sup> m³/s. The total pressure drop is 62.7% lower in the shortest geometry, but the path length is also 66.6% shorter.</p>
+<div class="case-table-wrap"><table class="case-table"><thead><tr><th>Quantity</th><th>0.7 mm land</th><th>6.2 mm land</th></tr></thead><tbody><tr><td>Path length</td><td>323 mm</td><td>108 mm</td></tr><tr><td>Pressure drop per metre</td><td>1.15 kPa/m</td><td>1.28 kPa/m</td></tr><tr><td>Ideal hydraulic power</td><td>30.97 µW</td><td>11.55 µW</td></tr></tbody></table></div>
+<p>The shorter channel has about 11.6% higher pressure drop per metre, so the total reduction does not demonstrate lower length-specific resistance. The reference F1 cell consumes about 57.7 W electrically at 6 A/cm² (5 cm² active area, reported 1.924 V). The calculated water-side hydraulic power is negligible on this single-cell scale. Pump inefficiency, manifolds and gas-liquid flow are excluded; this is not a complete system energy balance.</p>
 </section>
 
 <section id="electrochemical">
@@ -203,13 +205,13 @@ A computational investigation of serpentine water channels in a PEM electrolyzer
 <figcaption>Nominal Pareto assessment using CFD pressure drop and reported experimental cell voltage. Error bars reproduce the reported experimental standard deviations.</figcaption>
 </figure>
 
-<p>For the F1 PTL, the widest lands reduce hydraulic resistance with little observed change in voltage. The low-permeability S material exhibits a substantial voltage penalty at 6.2 mm. The choice of geometry consequently depends on transport-layer properties rather than hydraulic resistance alone.</p>
+<p>For F1, the widest lands reduce total hydraulic resistance with little measured voltage change. The low-permeability S material exhibits a substantial voltage penalty at 6.2 mm. The nominal Pareto comparison describes the two selected metrics, not a practical system-energy optimum. The experimental voltage response and PTL-dependent transport are the more relevant design constraints at high current density.</p>
 </section>
 
 <section id="limitations">
 <h2>Limitations</h2>
 <p>The CFD domain resolves liquid water only. Oxygen generation, gas-liquid flow, PTL porosity and membrane hydration are not modelled. The pressure-drop calculations have been numerically verified through duct-flow benchmarks but have not been independently validated against experimental serpentine pressure-drop measurements.</p>
-<p>The electrochemical comparison is based on literature data rather than a coupled CFD-electrochemistry simulation.</p>
+<p>The electrochemical comparison is based on literature data rather than a coupled CFD-electrochemistry simulation. At 6 A/cm², oxygen evolution and gas removal are unresolved; their effects on flow distribution and voltage cannot be inferred from the liquid-only model. A two-phase/PTL transport model or experimental gas-distribution and pressure measurements would be needed for geometry selection.</p>
 
 <h3>Experimental reference</h3>
 <p>Ernst et al. (2026). Correlating Flow Field Geometry and Porous Transport Layer Properties for Efficient PEM Water Electrolysis. Journal of The Electrochemical Society, 173, 114501.</p>

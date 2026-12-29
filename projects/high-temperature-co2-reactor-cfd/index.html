@@ -22,7 +22,7 @@
 <div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div>
 <span class="state">Completed thermal-flow study</span>
 <h1>High-Temperature CO₂ Reactor CFD</h1>
-<p class="lead">Flow and heat transfer in a cylindrical reactor with two tangential inlets. A prescribed volumetric heat source represents energy deposited in the gas without resolving the plasma itself.</p>
+<p class="lead">How does prescribed heating affect outlet temperature and the hot region of a tangential-inlet CO₂ reactor? At 100 W the outlet temperature changes by only 0.07% between L2 and L3, but peak cell temperature changes by 6.10%. The bulk result is much less mesh-sensitive than the local heating region.</p>
 <div class="case-intro-grid">
 <div class="contribution">
 <h2>Project scope</h2>
@@ -75,7 +75,7 @@
 </section>
 <section id="limitations">
 <h2>Limitations</h2>
-<p>The heating source is prescribed. Plasma chemistry, CO₂ dissociation, radiation and wall heat losses are not modelled. First-order convection and the limited near-source mesh resolution affect local temperature predictions. The reported static pressure difference is not a total pressure loss. No experimental validation was performed.</p>
+<p>The heating source is prescribed. Plasma chemistry, CO₂ dissociation, radiation and wall heat losses are not modelled. First-order convection and the limited near-source mesh resolution affect local temperature predictions. The reported static pressure difference is not a total pressure loss. No experimental validation was performed. A targeted refinement of the source and inlet regions, followed by higher-order convection checks and comparison with measured temperatures, is required before using local peaks for reactor design.</p>
 </section>
 </article>
 <aside class="sidebar"><h3>Results and data</h3><ul><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd">Repository</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/results/comparison/case_summary.csv">Case summary</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/results/axial_profiles/axial_profiles.csv">Axial profiles CSV</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/docs/simulation_notes.md">Simulation notes</a></li></ul></aside>
