@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="PEM water electrolyzer modelling, structured hexahedral CFD, numerical verification and flow-field comparison by Vikrant Patel.">
-<title>PEM Water Electrolyzer CFD | Vikrant Patel</title>
+<title>PEM Water Electrolyzer: Flow-Field Comparison | Vikrant Patel</title>
 <link rel="stylesheet" href="../../styles.css">
 <style>
 .pem-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0}
@@ -56,7 +56,7 @@
 <h2>Work and contribution</h2>
 <ul>
 <li>Evaluated thermodynamic, polarization and energy models using Python.</li>
-<li>Prepared structured three-dimensional hexahedral meshes in SALOME using scripted mesh generation.</li>
+<li>Prepared structured three-dimensional hexahedral meshes in SALOME.</li>
 <li>Performed mesh refinement and analytical verification of incompressible laminar flow.</li>
 <li>Compared four flow-field designs in OpenFOAM and visualized the results in ParaView, including scripted contour exports.</li>
 <li>Combined hydraulic predictions with published electrochemical measurements in a literature-informed design comparison.</li>
@@ -106,7 +106,7 @@
 </table>
 </div>
 
-<p>The meshes were constructed programmatically in SALOME and imported into OpenFOAM through the UNV format. All final structured meshes passed the extended mesh-quality checks. Mesh-generation tools and large generated meshes are retained locally; a complete rerun requires these files.</p>
+<p>The meshes were prepared in SALOME and imported into OpenFOAM through the UNV format. All final structured meshes passed the extended mesh-quality checks. The repository includes the 20,720-cell L1 reference mesh and case instructions. The main flow-field comparisons use L4 meshes, which remain local. A fresh L1 rerun from the included mesh has not yet been completed.</p>
 </section>
 
 <section id="verification">
@@ -133,7 +133,7 @@
 <table class="case-table">
 <thead><tr><th>Solution</th><th>Pressure drop (Pa)</th><th>Error</th></tr></thead>
 <tbody>
-<tr><td>Analytical</td><td>41.940</td><td>&mdash;</td></tr>
+<tr><td>Analytical</td><td>41.940</td><td>-</td></tr>
 <tr><td>Coarse CFD</td><td>40.862</td><td>2.57%</td></tr>
 <tr><td>Fine CFD</td><td>41.664</td><td>0.66%</td></tr>
 </tbody>
@@ -205,7 +205,7 @@
 <figcaption>Nominal Pareto assessment using CFD pressure drop and reported experimental cell voltage. Error bars reproduce the reported experimental standard deviations.</figcaption>
 </figure>
 
-<p>For F1, the widest lands reduce total hydraulic resistance with little measured voltage change. The low-permeability S material exhibits a substantial voltage penalty at 6.2 mm. The nominal Pareto comparison describes the two selected metrics, not a practical system-energy optimum. The experimental voltage response and PTL-dependent transport are the more relevant design constraints at high current density.</p>
+<p>For F1, the widest lands reduce total hydraulic resistance with little measured voltage change. The low-permeability S material exhibits a substantial voltage penalty at 6.2 mm. At 30 A a 1 mV change in voltage represents 30 mW, over 1,500 times the entire 0.01942 mW water-side hydraulic saving. Pressure drop is not a meaningful energy objective at this single-cell scale. No unique F2 or S candidate is selected from the nominal Pareto set. The experimental voltage response and PTL-dependent transport are the more relevant design constraints at high current density.</p>
 </section>
 
 <section id="limitations">

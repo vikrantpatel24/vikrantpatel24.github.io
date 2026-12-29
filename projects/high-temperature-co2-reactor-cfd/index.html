@@ -22,39 +22,39 @@
 <div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div>
 <span class="state">Completed thermal-flow study</span>
 <h1>High-Temperature CO₂ Reactor CFD</h1>
-<p class="lead">How does prescribed heating affect outlet temperature and the hot region of a tangential-inlet CO₂ reactor? At 100 W the outlet temperature changes by only 0.07% between L2 and L3, but peak cell temperature changes by 6.10%. The bulk result is much less mesh-sensitive than the local heating region.</p>
+<p class="lead">How does prescribed heating affect outlet temperature and the hot region of a tangential-inlet CO₂ reactor? At 100 W the outlet temperature changes by only 0.07% between L2 and L3, but peak cell temperature changes by 6.10%. The bulk temperature is largely constrained by the adiabatic energy balance; the local peak remains mesh-sensitive.</p>
 <div class="case-intro-grid">
 <div class="contribution">
 <h2>Project scope</h2>
-<p>The study covers a power sweep from 0 to 100 W, three unstructured meshes at 100 W, conservation checks and cross-sectional temperature and velocity profiles.</p>
+<p>The study covers a power sweep from 0 to 100 W, three unstructured meshes and a laminar comparison at 100 W, conservation checks and cross-sectional temperature and velocity profiles.</p>
 <div class="actions"><a class="button primary" href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd">Project repository</a><a class="button secondary" href="#results">View results</a></div>
 </div>
 <dl class="case-meta">
 <div><dt>Software</dt><dd>OpenFOAM v2312, SALOME 9.16, ParaView, Python</dd></div>
 <div><dt>Operating conditions</dt><dd>5 slm CO₂; 300 K inlet; 6000 Pa absolute outlet</dd></div>
-<div><dt>Flow model</dt><dd>Compressible RANS, k–ω SST, local time stepping</dd></div>
+<div><dt>Flow model</dt><dd>Compressible RANS, k-ω SST, local time stepping</dd></div>
 <div><dt>Geometry</dt><dd>350 mm length, 27 mm internal diameter</dd></div>
 </dl>
 </div>
 </div>
-<nav class="case-nav" aria-label="Case study contents"><div class="wrap"><a href="#model">Model</a><a href="#results">Power sweep</a><a href="#mesh">Mesh sensitivity</a><a href="#checks">Conservation checks</a><a href="#limitations">Limitations</a></div></nav>
+<nav class="case-nav" aria-label="Case study contents"><div class="wrap"><a href="#model">Model</a><a href="#results">Power sweep</a><a href="#mesh">Mesh sensitivity</a><a href="#laminar">Laminar comparison</a><a href="#checks">Conservation checks</a><a href="#limitations">Limitations</a></div></nav>
 <div class="wrap case-layout">
 <article class="case-main">
 <section id="model">
 <h2>Numerical model</h2>
-<p>The gas enters through two opposed 2.5 mm tangential openings. Heating is applied within a cylindrical cell zone of radius 6 mm, spanning z = 20–60 mm. The walls are adiabatic and no-slip. Pure CO₂ is represented by a perfect-gas equation of state and Sutherland transport; the model has no chemical reactions.</p>
+<p>The gas enters through two opposed 2.5 mm tangential openings. Heating is applied within a cylindrical cell zone of radius 6 mm, spanning z = 20-60 mm. The walls are adiabatic and no-slip. Pure CO₂ is represented by a perfect-gas equation of state and Sutherland transport; the model has no chemical reactions.</p>
 <figure class="evidence-figure"><img class="axial-contour" src="assets/temperature_axial.png" alt="L3 axial temperature contour at 100 W showing localized heating near the reactor inlet" loading="lazy"><figcaption>Axial temperature field at 100 W on L3, using the reconstructed OpenFOAM solution.</figcaption></figure>
 </section>
 <section id="results">
 <h2>Heating-power sweep</h2>
 <div class="case-table-wrap"><table class="case-table"><thead><tr><th>Power (W)</th><th>Outlet T (K)</th><th>Peak cell T (K)</th><th>Static Δp (Pa)</th></tr></thead><tbody>
-<tr><td>0</td><td>310.44</td><td>310.52</td><td>1030.47</td></tr>
-<tr><td>10</td><td>382.66</td><td>462.59</td><td>1048.80</td></tr>
+<tr><td>0</td><td>310.65</td><td>310.66</td><td>1045.89</td></tr>
+<tr><td>10</td><td>379.66</td><td>449.83</td><td>1048.68</td></tr>
 <tr><td>25</td><td>474.85</td><td>675.76</td><td>1051.83</td></tr>
 <tr><td>50</td><td>621.41</td><td>1101.85</td><td>1056.38</td></tr>
 <tr><td>100</td><td>887.69</td><td>2069.96</td><td>1063.90</td></tr>
 </tbody></table></div>
-<p>The five cases use L1. Outlet temperature is weighted by mass flux. The 0 and 10 W cases use constant heat capacity; the 25–100 W cases use JANAF thermodynamics. The sweep therefore includes a change in the thermophysical model as well as a change in power.</p>
+<p>The five cases use L1 and temperature-dependent JANAF thermodynamics. Outlet temperature is weighted by mass flux.</p>
 <figure class="evidence-figure"><img src="assets/temperature_vs_power.png" loading="lazy" alt="Outlet temperature and peak cell temperature as functions of heating power"><figcaption>Calculated temperature response for the L1 power sweep.</figcaption></figure>
 </section>
 <section id="mesh">
@@ -68,14 +68,26 @@
 <figure class="evidence-figure"><img src="assets/axial_profiles.png" loading="lazy" alt="Cross-sectional mean temperature and speed along the reactor z axis for the three meshes"><figcaption>Area-weighted axial profiles at 100 W. Shading indicates the axial extent of the applied heat source, not a fully heated cross-section.</figcaption></figure>
 <p>The strongest temperature differences remain near the source. The profiles are much closer downstream, where the flow has mixed and slowed.</p>
 </section>
+<section id="laminar">
+<h2>Laminar and SST comparison</h2>
+<p>At 300 K, the nominal tube Reynolds number is about 515 and the inlet-jet Reynolds number is about 2,783, calculated using the inlet mass flow, diameters and Sutherland viscosity. The jets therefore motivate testing a turbulence model, but the bulk flow is at a much lower Reynolds number. A laminar calculation was started from the 100 W L1 SST solution and continued to iteration 45000. The mesh, heating source, thermophysical properties and discretization schemes were unchanged.</p>
+<div class="case-table-wrap"><table class="case-table"><thead><tr><th>Quantity</th><th>k-omega SST</th><th>Laminar</th></tr></thead><tbody>
+<tr><td>Outlet temperature (K)</td><td>887.69</td><td>887.62</td></tr>
+<tr><td>Peak cell temperature (K)</td><td>2069.96</td><td>2073.24</td></tr>
+<tr><td>Static pressure difference (Pa)</td><td>1063.90</td><td>1062.08</td></tr>
+<tr><td>Volume-mean speed (m/s)</td><td>12.8838</td><td>12.8843</td></tr>
+</tbody></table></div>
+<p>The outlet temperature, peak cell temperature and static pressure difference differ by less than 0.2% on L1. The cross-sectional mean temperature differs by up to 16.6 K near z = 8 mm. This comparison does not establish that the local flow is accurately resolved, or that SST is necessary. A refined-mesh model comparison would be needed before drawing that conclusion.</p>
+<figure class="evidence-figure"><img src="assets/laminar_comparison.png" loading="lazy" alt="Axial mean temperature and speed for laminar and SST cases at 100 W"><figcaption>Area-weighted profiles on L1 at 100 W.</figcaption></figure>
+</section>
 <section id="checks">
 <h2>Conservation checks</h2>
-<p>All three 100 W cases have a mass imbalance below 0.05%. At L3, the net advective energy flux is 100.04 W for a prescribed input of 100 W. The conductive boundary flux was not independently audited. The L1 cold-flow mass imbalance is 0.114%, slightly above the project criterion of 0.1%.</p>
+<p>All three 100 W cases have a mass imbalance below 0.05%. At L3, the net advective energy flux is 100.04 W for a prescribed input of 100 W. The conductive boundary flux was not independently audited. The rerun 0 W and 10 W cases have mass imbalances of 0.0084% and 0.0516%. Every case in the JANAF sweep meets the 0.1% project criterion.</p>
 <p>The extended mesh check flagged 134, 171 and 220 under-determined cells in L1, L2 and L3 respectively. They correspond to the cells with only two internal faces. The remaining reported checks passed.</p>
 </section>
 <section id="limitations">
 <h2>Limitations</h2>
-<p>The heating source is prescribed. Plasma chemistry, CO₂ dissociation, radiation and wall heat losses are not modelled. First-order convection and the limited near-source mesh resolution affect local temperature predictions. The reported static pressure difference is not a total pressure loss. No experimental validation was performed. A targeted refinement of the source and inlet regions, followed by higher-order convection checks and comparison with measured temperatures, is required before using local peaks for reactor design.</p>
+<p>The heating source is prescribed. Plasma chemistry, CO₂ dissociation, radiation and wall heat losses are not modelled. First-order convection and the limited near-source mesh resolution affect local temperature predictions. The reported static pressure difference is not a total pressure loss. The local peak rises with mesh refinement and is not a validated physical temperature, particularly with radiation and dissociation omitted. No experimental validation was performed. A targeted refinement of the source and inlet regions, followed by higher-order convection checks and comparison with measured temperatures, is required before using local peaks for reactor design.</p>
 </section>
 </article>
 <aside class="sidebar"><h3>Results and data</h3><ul><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd">Repository</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/results/comparison/case_summary.csv">Case summary</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/results/axial_profiles/axial_profiles.csv">Axial profiles CSV</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/docs/simulation_notes.md">Simulation notes</a></li></ul></aside>
