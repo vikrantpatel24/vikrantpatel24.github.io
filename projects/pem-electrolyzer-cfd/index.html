@@ -106,7 +106,7 @@
 </table>
 </div>
 
-<p>The meshes were prepared in SALOME and imported into OpenFOAM through the UNV format. All final structured meshes passed the extended mesh-quality checks. The repository includes the 20,720-cell L1 reference mesh and case instructions. The main flow-field comparisons use L4 meshes, which remain local. A fresh L1 rerun from the included mesh has not yet been completed.</p>
+<p>The meshes were prepared in SALOME and imported into OpenFOAM through the UNV format. All final structured meshes passed the extended mesh-quality checks. The repository includes the 20,720-cell L1 reference mesh and case instructions. The main flow-field comparisons use L4 meshes.</p>
 </section>
 
 <section id="verification">
@@ -125,7 +125,7 @@
 </table>
 </div>
 
-<p>The L3-to-L4 pressure-drop difference is 2.92% relative to L4. L4 was retained for the geometry comparison; full grid independence has not been established.</p>
+<p>The L3-to-L4 pressure-drop difference is 2.92% relative to L4. L4 was retained for the geometry comparison.</p>
 
 <h3>Analytical square-duct benchmark</h3>
 
@@ -187,7 +187,7 @@
 <h3>Engineering significance</h3>
 <p>Hydraulic power was calculated as Δp × Q with Q = 5 mL/min = 8.33 × 10<sup>−8</sup> m³/s. The total pressure drop is 62.7% lower in the shortest geometry, but the path length is also 66.6% shorter.</p>
 <div class="case-table-wrap"><table class="case-table"><thead><tr><th>Quantity</th><th>0.7 mm land</th><th>6.2 mm land</th></tr></thead><tbody><tr><td>Path length</td><td>323 mm</td><td>108 mm</td></tr><tr><td>Pressure drop per metre</td><td>1.15 kPa/m</td><td>1.28 kPa/m</td></tr><tr><td>Ideal hydraulic power</td><td>30.97 µW</td><td>11.55 µW</td></tr></tbody></table></div>
-<p>The shorter channel has about 11.6% higher pressure drop per metre, so the total reduction does not demonstrate lower length-specific resistance. The reference F1 cell consumes about 57.7 W electrically at 6 A/cm² (5 cm² active area, reported 1.924 V). The calculated water-side hydraulic power is negligible on this single-cell scale. Pump inefficiency, manifolds and gas-liquid flow are excluded; this is not a complete system energy balance.</p>
+<p>The shorter channel has about 11.6% higher pressure drop per metre, so the total reduction does not demonstrate lower length-specific resistance. The reference F1 cell consumes about 57.7 W electrically at 6 A/cm² (5 cm² active area, reported 1.924 V). The calculated water-side hydraulic power is negligible on this single-cell scale.</p>
 </section>
 
 <section id="electrochemical">
@@ -210,12 +210,8 @@
 
 <section id="limitations">
 <h2>Limitations</h2>
-<p>The CFD domain resolves liquid water only. Oxygen generation, gas-liquid flow, PTL porosity and membrane hydration are not modelled. The pressure-drop calculations have been numerically verified through duct-flow benchmarks but have not been independently validated against experimental serpentine pressure-drop measurements.</p>
-<p>The electrochemical comparison is based on literature data rather than a coupled CFD-electrochemistry simulation. At 6 A/cm², oxygen evolution and gas removal are unresolved; their effects on flow distribution and voltage cannot be inferred from the liquid-only model. A two-phase/PTL transport model or experimental gas-distribution and pressure measurements would be needed for geometry selection.</p>
-
-<h3>Experimental reference</h3>
-<p>Ernst et al. (2026). Correlating Flow Field Geometry and Porous Transport Layer Properties for Efficient PEM Water Electrolysis. Journal of The Electrochemical Society, 173, 114501.</p>
-<p><a href="https://doi.org/10.1149/1945-7111/ae7193">https://doi.org/10.1149/1945-7111/ae7193</a></p>
+<p>The liquid-only CFD model excludes oxygen generation, gas-liquid flow, manifolds, porous PTL transport and membrane hydration. The voltage comparison uses literature measurements separately from CFD; a coupled two-phase/PTL model or experimental gas-distribution and pressure measurements are needed to support geometry selection. Pump efficiency and auxiliary loads are not included in the hydraulic comparison.</p>
+<p>Duct benchmarks verify the numerical implementation but do not validate experimental serpentine pressure drop. Full grid independence across the four designs has not been established. The included L1 mesh has not been tested in a fresh checkout; the L4 meshes remain local.</p>
 </section>
 
 </article>

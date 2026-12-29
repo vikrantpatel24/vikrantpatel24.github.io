@@ -22,7 +22,7 @@
 <div class="breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / Case study</div>
 <span class="state">Completed thermal-flow study</span>
 <h1>High-Temperature CO₂ Reactor CFD</h1>
-<p class="lead">How does prescribed heating affect outlet temperature and the hot region of a tangential-inlet CO₂ reactor? At 100 W the outlet temperature changes by only 0.07% between L2 and L3, but peak cell temperature changes by 6.10%. The bulk temperature is largely constrained by the adiabatic energy balance; the local peak remains mesh-sensitive.</p>
+<p class="lead">How does prescribed heating affect outlet temperature and the hot region of a tangential-inlet CO₂ reactor? At 100 W the outlet temperature changes by only 0.07% between L2 and L3, but peak cell temperature changes by 6.10%.</p>
 <div class="case-intro-grid">
 <div class="contribution">
 <h2>Project scope</h2>
@@ -64,7 +64,7 @@
 <tr><td>L2</td><td>408,735</td><td>887.32</td><td>2268.44</td><td>1083.55</td></tr>
 <tr><td>L3</td><td>694,138</td><td>887.94</td><td>2406.71</td><td>1140.80</td></tr>
 </tbody></table></div>
-<p>Between L2 and L3, the outlet temperature changes by 0.07%, the maximum cell temperature by 6.10%, and the static pressure difference by 5.28%. Full grid independence is not established.</p>
+<p>Between L2 and L3, the outlet temperature changes by 0.07%, the maximum cell temperature by 6.10%, and the static pressure difference by 5.28%.</p>
 <figure class="evidence-figure"><img src="assets/axial_profiles.png" loading="lazy" alt="Cross-sectional mean temperature and speed along the reactor z axis for the three meshes"><figcaption>Area-weighted axial profiles at 100 W. Shading indicates the axial extent of the applied heat source, not a fully heated cross-section.</figcaption></figure>
 <p>The strongest temperature differences remain near the source. The profiles are much closer downstream, where the flow has mixed and slowed.</p>
 </section>
@@ -77,17 +77,18 @@
 <tr><td>Static pressure difference (Pa)</td><td>1063.90</td><td>1062.08</td></tr>
 <tr><td>Volume-mean speed (m/s)</td><td>12.8838</td><td>12.8843</td></tr>
 </tbody></table></div>
-<p>The outlet temperature, peak cell temperature and static pressure difference differ by less than 0.2% on L1. The cross-sectional mean temperature differs by up to 16.6 K near z = 8 mm. This comparison does not establish that the local flow is accurately resolved, or that SST is necessary. A refined-mesh model comparison would be needed before drawing that conclusion.</p>
+<p>The outlet temperature, peak cell temperature and static pressure difference differ by less than 0.2% on L1. The cross-sectional mean temperature differs by up to 16.6 K near z = 8 mm.</p>
 <figure class="evidence-figure"><img src="assets/laminar_comparison.png" loading="lazy" alt="Axial mean temperature and speed for laminar and SST cases at 100 W"><figcaption>Area-weighted profiles on L1 at 100 W.</figcaption></figure>
 </section>
 <section id="checks">
 <h2>Conservation checks</h2>
-<p>All three 100 W cases have a mass imbalance below 0.05%. At L3, the net advective energy flux is 100.04 W for a prescribed input of 100 W. The conductive boundary flux was not independently audited. The rerun 0 W and 10 W cases have mass imbalances of 0.0084% and 0.0516%. Every case in the JANAF sweep meets the 0.1% project criterion.</p>
+<p>All three 100 W cases have a mass imbalance below 0.05%. At L3, the net advective energy flux is 100.04 W for a prescribed input of 100 W. The rerun 0 W and 10 W cases have mass imbalances of 0.0084% and 0.0516%. Every case in the JANAF sweep meets the 0.1% project criterion.</p>
 <p>The extended mesh check flagged 134, 171 and 220 under-determined cells in L1, L2 and L3 respectively. They correspond to the cells with only two internal faces. The remaining reported checks passed.</p>
 </section>
 <section id="limitations">
 <h2>Limitations</h2>
-<p>The heating source is prescribed. Plasma chemistry, CO₂ dissociation, radiation and wall heat losses are not modelled. First-order convection and the limited near-source mesh resolution affect local temperature predictions. The reported static pressure difference is not a total pressure loss. The local peak rises with mesh refinement and is not a validated physical temperature, particularly with radiation and dissociation omitted. No experimental validation was performed. A targeted refinement of the source and inlet regions, followed by higher-order convection checks and comparison with measured temperatures, is required before using local peaks for reactor design.</p>
+<p>The prescribed heat source omits plasma chemistry, CO₂ dissociation, radiation and wall heat losses. At fixed heat and mass flow, adiabatic walls constrain the outlet enthalpy; the rising local peak and pressure difference, mesh flags and first-order convection preclude full grid independence. The L1 laminar comparison does not establish local accuracy or the necessity of SST.</p>
+<p>The energy audit covers advective fluxes only. Static pressure difference is not total pressure loss. No experimental validation was performed; the hottest cell values should not be treated as physical plasma temperatures. Refine the source and inlet regions, test higher-order convection and compare with measured temperatures before using local peaks for reactor design.</p>
 </section>
 </article>
 <aside class="sidebar"><h3>Results and data</h3><ul><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd">Repository</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/results/comparison/case_summary.csv">Case summary</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/results/axial_profiles/axial_profiles.csv">Axial profiles CSV</a></li><li><a href="https://github.com/vikrantpatel24/high-temperature-co2-reactor-cfd/blob/main/docs/simulation_notes.md">Simulation notes</a></li></ul></aside>
